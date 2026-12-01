@@ -1,0 +1,42 @@
+.topo {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem clamp(1rem, 4vw, 3rem);
+  border-bottom: 3px solid var(--laranja);
+  background: var(--superficie);
+}
+
+.marca {
+  font-family: var(--titulo), Georgia, serif;
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.nome {
+  margin-left: auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--tinta-suave);
+}
+
+.sair {
+  min-height: 44px;
+  padding: 0 0.75rem;
+  color: var(--laranja-texto);
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.erro {
+  padding: 0.75rem clamp(1rem, 4vw, 3rem);
+  color: var(--erro);
+}
+
+.conteudo {
+  max-width: 64rem;
+  margin: 0 auto;
+  padding: clamp(1.5rem, 5vw, 3rem) clamp(1rem, 4vw, 3rem);
+}

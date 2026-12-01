@@ -1,0 +1,31 @@
+@import 'tailwindcss';
+
+:root {
+  --papel: #fbf8f4;
+  --superficie: #ffffff;
+  --tinta: #1f1a17;
+  --tinta-suave: #62574f;
+  --linha: #e2d9cf;
+  --laranja: #e8620a;
+  --laranja-claro: #f97316;
+  /* O laranja da marca não tem contraste para texto pequeno em fundo claro. */
+  --laranja-texto: #a84300;
+  --erro: #a11212;
+  --corpo: 'Liberation Sans', Arial, Helvetica, sans-serif;
+}
+
+body {
+  background: var(--papel);
+  color: var(--tinta);
+  font-family: var(--corpo);
+}
+
+h1,
+h2 {
+  font-family: var(--titulo), Georgia, serif;
+}
+
+:focus-visible {
+  outline: 3px solid var(--laranja-texto);
+  outline-offset: 2px;
+}

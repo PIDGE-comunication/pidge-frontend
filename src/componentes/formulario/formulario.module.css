@@ -1,0 +1,70 @@
+.pagina {
+  max-width: 26rem;
+  min-height: 100dvh;
+  margin: 0 auto;
+  padding: 2rem 1.25rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.marca {
+  font-family: var(--titulo), Georgia, serif;
+  font-weight: 700;
+  color: var(--laranja-texto);
+}
+
+.titulo {
+  margin-bottom: 1.5rem;
+  padding-bottom: 1rem;
+  border-bottom: 3px solid var(--laranja);
+  font-size: 2.25rem;
+  line-height: 1.15;
+}
+
+.pagina form {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.campo {
+  display: grid;
+  gap: 0.375rem;
+}
+
+.campo label {
+  font-weight: 700;
+}
+
+.campo input {
+  min-height: 48px;
+  padding: 0 0.875rem;
+  border: 1px solid var(--tinta-suave);
+  background: var(--superficie);
+  font-size: 1rem;
+}
+
+.campo input[aria-invalid='true'] {
+  border-color: var(--erro);
+}
+
+.erro {
+  color: var(--erro);
+}
+
+.erro:empty {
+  display: none;
+}
+
+.botao {
+  min-height: 48px;
+  background: var(--laranja-claro);
+  color: var(--tinta);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.botao:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}

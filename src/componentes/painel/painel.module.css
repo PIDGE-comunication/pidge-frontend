@@ -1,0 +1,69 @@
+.numeros {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+  gap: 1rem 2rem;
+  margin: 1.5rem 0 2.5rem;
+}
+
+.numeros div {
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+  padding-top: 0.5rem;
+  border-top: 1px solid var(--linha);
+}
+
+.numeros dt {
+  color: var(--tinta-suave);
+}
+
+.numeros dd {
+  font-family: var(--titulo), Georgia, serif;
+  font-size: 2.5rem;
+  font-variant-numeric: lining-nums;
+  line-height: 1.1;
+}
+
+.secao {
+  margin-bottom: 2.5rem;
+}
+
+.secao h2 {
+  font-size: 1.5rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--tinta);
+}
+
+.vazio,
+.quando {
+  color: var(--tinta-suave);
+}
+
+.vazio {
+  padding: 1rem 0;
+}
+
+.linha {
+  display: grid;
+  gap: 0.25rem;
+  padding: 1rem 0;
+  border-bottom: 1px solid var(--linha);
+  overflow-wrap: anywhere;
+}
+
+.nivel {
+  font-size: 0.875rem;
+  color: var(--tinta-suave);
+}
+
+.nivel[data-nivel='OBRIGATORIO'] {
+  color: var(--laranja-texto);
+  font-weight: 700;
+}
+
+.acao {
+  min-height: 44px;
+  color: var(--laranja-texto);
+  text-decoration: underline;
+  cursor: pointer;
+}
