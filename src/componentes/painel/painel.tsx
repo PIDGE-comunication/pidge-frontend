@@ -48,9 +48,12 @@ interface ComunicadoDaLista {
 export function LinhaDeComunicado({
   comunicado,
   detalhe,
+  href = `/comunicados/${comunicado.id}`,
 }: {
   comunicado: ComunicadoDaLista;
   detalhe?: string;
+  /** Para onde o título leva. Por padrão, o comunicado. */
+  href?: string;
 }) {
   return (
     <li className={estilos.linha}>
@@ -58,7 +61,7 @@ export function LinhaDeComunicado({
         {NIVEIS[comunicado.nivel]}
         {detalhe !== undefined && ` · ${detalhe}`}
       </span>
-      <Link href={`/comunicados/${comunicado.id}`} className={estilos.titulo}>
+      <Link href={href} className={estilos.titulo}>
         {comunicado.titulo}
       </Link>
       <span className={estilos.quando}>

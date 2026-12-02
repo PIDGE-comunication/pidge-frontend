@@ -56,8 +56,7 @@
 .filtros a,
 .paginacao a,
 .voltar,
-.acoes button,
-.anexos button {
+.acoes button {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
@@ -73,15 +72,13 @@
 
 .filtros a,
 .paginacao a,
-.voltar,
-.anexos button {
+.voltar {
   color: var(--laranja-texto);
   text-decoration: underline;
 }
 
 .total,
-.paginacao,
-.meta {
+.paginacao {
   color: var(--tinta-suave);
 }
 
@@ -95,51 +92,6 @@
 .artigo {
   max-width: 46rem;
   overflow-wrap: anywhere;
-}
-
-.artigo h1 {
-  margin: 0.25rem 0 1rem;
-  font-size: clamp(2rem, 6vw, 3rem);
-  line-height: 1.12;
-}
-
-.artigo h2 {
-  font-size: 1.25rem;
-}
-
-.nivel {
-  color: var(--tinta-suave);
-}
-
-.nivel[data-nivel='OBRIGATORIO'] {
-  color: var(--laranja-texto);
-  font-weight: 700;
-}
-
-.ficha {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
-  gap: 1rem 2rem;
-  margin: 1.5rem 0;
-  padding: 1rem 0;
-  border-block: 1px solid var(--linha);
-}
-
-.ficha dt {
-  color: var(--tinta-suave);
-  font-size: 0.875rem;
-}
-
-.corpo {
-  margin: 1.5rem 0;
-}
-
-.anexos {
-  margin: 1.5rem 0;
-}
-
-.anexos button {
-  text-align: left;
 }
 
 .acoes {

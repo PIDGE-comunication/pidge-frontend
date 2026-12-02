@@ -1,4 +1,4 @@
-import type { Nivel, Segmento, Status } from './tipos';
+import type { Nivel, Segmento, Status, StatusDaSolicitacao } from './tipos';
 
 export const NIVEIS: Record<Nivel, string> = {
   OBRIGATORIO: 'Obrigatório',
@@ -27,3 +27,11 @@ export function rotuloDoSegmento(segmento: Pick<Segmento, 'curso' | 'serie' | 't
   ].filter((parte) => parte !== undefined);
   return partes.length === 0 ? 'Toda a escola' : partes.join(', ');
 }
+
+export const STATUS_DA_SOLICITACAO: Record<StatusDaSolicitacao, string> = {
+  PENDENTE: 'Aguardando revisão',
+  APROVADA: 'Aprovada',
+  RECUSADA: 'Recusada',
+  // Pelo grêmio ou porque o comunicado foi excluído: a API não diz qual.
+  CANCELADA: 'Cancelada',
+};

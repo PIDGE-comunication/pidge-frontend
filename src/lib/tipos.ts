@@ -27,3 +27,6 @@ export interface Pagina<T> {
   dados: T[];
   meta: { page: number; limite: number; total: number; totalPaginas: number };
 }
+export type Solicitacao = Esquemas['SolicitacaoDaResposta'];
+export type SolicitacaoDetalhada = Esquemas['SolicitacaoDetalhada'];
+export type StatusDaSolicitacao = Solicitacao['status'];
