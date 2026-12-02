@@ -6,6 +6,7 @@ import { useEffect, useState, type ReactNode } from 'react';
 
 import estilos from './moldura.module.css';
 import { api, ErroDaApi } from '@/lib/api';
+import { useNaoLidas } from '@/lib/notificacoes';
 import { paginaInicial, useSessao } from '@/lib/sessao';
 
 /** Cabeçalho das páginas de quem entrou. Só leva a páginas que já existem. */
@@ -34,6 +35,7 @@ export function Moldura({ children }: { children: ReactNode }) {
             Comunicados
           </Link>
           {estado.eu.permissoes.aprovarAutorizacao && <LinkDaFila />}
+          <LinkDasNotificacoes />
         </nav>
         <span className={estilos.nome}>{usuario.nome}</span>
         <button type="button" className={estilos.sair} onClick={() => void aoSair()}>
@@ -74,6 +76,21 @@ function LinkDaFila() {
         <span className={estilos.contagem}>
           {pendentes}
           <span className="sr-only"> {pendentes === 1 ? 'pedido' : 'pedidos'} na fila</span>
+        </span>
+      )}
+    </Link>
+  );
+}
+
+function LinkDasNotificacoes() {
+  const naoLidas = useNaoLidas();
+  return (
+    <Link href="/notificacoes" className={estilos.navegacao}>
+      Notificações
+      {naoLidas !== null && naoLidas > 0 && (
+        <span className={estilos.contagem}>
+          {naoLidas > 99 ? '99+' : naoLidas}
+          <span className="sr-only"> não {naoLidas === 1 ? 'lida' : 'lidas'}</span>
         </span>
       )}
     </Link>
