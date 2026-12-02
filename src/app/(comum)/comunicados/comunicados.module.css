@@ -1,0 +1,159 @@
+.filtros {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 1rem;
+  margin: 1.5rem 0;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid var(--tinta);
+}
+
+.filtros label {
+  display: grid;
+  gap: 0.25rem;
+  font-weight: 700;
+}
+
+.filtros .busca {
+  flex: 1 1 14rem;
+}
+
+.filtros input[type='search'],
+.filtros select {
+  width: 100%;
+  min-height: 44px;
+  padding: 0 0.75rem;
+  border: 1px solid var(--tinta-suave);
+  background: var(--superficie);
+  font-weight: 400;
+}
+
+.filtros .caixa {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  gap: 0.5rem;
+}
+
+.filtros button,
+.filtros a,
+.paginacao a,
+.voltar,
+.acoes button,
+.anexos button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  cursor: pointer;
+}
+
+.filtros button,
+.acoes .principal {
+  padding: 0 1.25rem;
+  background: var(--laranja-claro);
+  font-weight: 700;
+}
+
+.filtros a,
+.paginacao a,
+.voltar,
+.anexos button {
+  color: var(--laranja-texto);
+  text-decoration: underline;
+}
+
+.total,
+.paginacao,
+.meta {
+  color: var(--tinta-suave);
+}
+
+.paginacao {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  margin-top: 1.5rem;
+}
+
+.artigo {
+  max-width: 46rem;
+  overflow-wrap: anywhere;
+}
+
+.artigo h1 {
+  margin: 0.25rem 0 1rem;
+  font-size: clamp(2rem, 6vw, 3rem);
+  line-height: 1.12;
+}
+
+.artigo h2 {
+  font-size: 1.25rem;
+}
+
+.nivel {
+  color: var(--tinta-suave);
+}
+
+.nivel[data-nivel='OBRIGATORIO'] {
+  color: var(--laranja-texto);
+  font-weight: 700;
+}
+
+.ficha {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+  gap: 1rem 2rem;
+  margin: 1.5rem 0;
+  padding: 1rem 0;
+  border-block: 1px solid var(--linha);
+}
+
+.ficha dt {
+  color: var(--tinta-suave);
+  font-size: 0.875rem;
+}
+
+.corpo {
+  margin: 1.5rem 0;
+}
+
+.anexos {
+  margin: 1.5rem 0;
+}
+
+.anexos button {
+  text-align: left;
+}
+
+.acoes {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--tinta);
+}
+
+.acoes button {
+  padding: 0 1rem;
+  border: 1px solid var(--tinta-suave);
+}
+
+.acoes .principal {
+  border-color: var(--laranja-claro);
+}
+
+.acoes button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.situacao {
+  flex-basis: 100%;
+}
+
+.erro {
+  margin-top: 1rem;
+  color: var(--erro);
+}

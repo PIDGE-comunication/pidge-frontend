@@ -25,10 +25,11 @@ Depois de copiar a versão nova, rode `pnpm contrato`: os tipos de
   protege a página é o `Guarda`; quem protege os dados é a API.
 - **Grupos não entram na URL.** `(aluno)/comunicados` e `(gestao)/comunicados`
   seriam a mesma rota e o Next recusa. Uma página só decide pelo papel: é o caso
-  de `/painel` hoje, e será o de `/comunicados`.
+  de `/painel` e de `/comunicados`, que fica em `(comum)`.
 - **Datas** chegam em UTC e são mostradas no fuso da escola (`src/lib/formato.ts`).
 - **CSS** só em `.module.css` e `globals.css`.
 
 ## Pronto
 
-Login, primeiro acesso, `/inicio` do aluno e `/painel` da gestão e do Super Admin.
+Login, primeiro acesso, `/inicio` do aluno, `/painel` da gestão e do Super Admin,
+e `/comunicados`: lista com filtros e detalhe com as ações de cada papel.

@@ -13,6 +13,16 @@
   font-weight: 700;
 }
 
+.navegacao {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+.navegacao:hover {
+  text-decoration: underline;
+}
+
 .nome {
   margin-left: auto;
   min-width: 0;

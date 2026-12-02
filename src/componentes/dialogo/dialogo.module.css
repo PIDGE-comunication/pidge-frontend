@@ -1,0 +1,64 @@
+.dialogo {
+  width: min(34rem, calc(100vw - 2rem));
+  max-height: calc(100dvh - 2rem);
+  margin: auto;
+  padding: 1.5rem;
+  overflow-y: auto;
+  background: var(--superficie);
+  color: var(--tinta);
+  border-top: 3px solid var(--laranja);
+}
+
+.dialogo::backdrop {
+  background: rgb(31 26 23 / 55%);
+}
+
+.dialogo form {
+  display: grid;
+  gap: 1rem;
+}
+
+.dialogo h2 {
+  font-size: 1.5rem;
+  line-height: 1.2;
+}
+
+.dialogo textarea {
+  width: 100%;
+  min-height: 7rem;
+  padding: 0.75rem;
+  border: 1px solid var(--tinta-suave);
+}
+
+.dialogo ul {
+  display: grid;
+  gap: 0.75rem;
+  overflow-wrap: anywhere;
+}
+
+.erro {
+  color: var(--erro);
+}
+
+.botoes {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.75rem;
+}
+
+.botoes button {
+  min-height: 44px;
+  padding: 0 1rem;
+  cursor: pointer;
+}
+
+.botoes .principal {
+  background: var(--laranja-claro);
+  font-weight: 700;
+}
+
+.botoes button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}

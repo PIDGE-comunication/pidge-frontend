@@ -100,7 +100,7 @@ interface Opcoes {
   publica?: boolean;
 }
 
-export async function api<T>(caminho: string, opcoes: Opcoes = {}): Promise<T> {
+async function requisitar(caminho: string, opcoes: Opcoes): Promise<Response> {
   const enviar = (): Promise<Response> => {
     const cabecalhos: Record<string, string> = {};
     if (opcoes.corpo !== undefined) cabecalhos['Content-Type'] = 'application/json';
@@ -129,6 +129,16 @@ export async function api<T>(caminho: string, opcoes: Opcoes = {}): Promise<T> {
   }
 
   if (!resposta.ok) throw await lerErro(resposta);
+  return resposta;
+}
+
+/** Anexo: exige o token, então um link direto não abriria. */
+export async function baixar(caminho: string): Promise<Blob> {
+  return (await requisitar(caminho, {})).blob();
+}
+
+export async function api<T>(caminho: string, opcoes: Opcoes = {}): Promise<T> {
+  const resposta = await requisitar(caminho, opcoes);
   const texto = await resposta.text();
   return (texto === '' ? undefined : JSON.parse(texto)) as T;
 }

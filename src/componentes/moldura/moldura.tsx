@@ -28,6 +28,9 @@ export function Moldura({ children }: { children: ReactNode }) {
         <Link href={paginaInicial(usuario.papel)} className={estilos.marca}>
           Pidge
         </Link>
+        <Link href="/comunicados" className={estilos.navegacao}>
+          Comunicados
+        </Link>
         <span className={estilos.nome}>{usuario.nome}</span>
         <button type="button" className={estilos.sair} onClick={() => void aoSair()}>
           Sair

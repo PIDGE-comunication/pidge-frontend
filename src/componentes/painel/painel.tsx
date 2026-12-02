@@ -1,14 +1,10 @@
+import Link from 'next/link';
 import type { ReactNode } from 'react';
 
 import estilos from './painel.module.css';
 import { formatarPeriodo } from '@/lib/formato';
+import { NIVEIS } from '@/lib/rotulos';
 import type { Nivel } from '@/lib/tipos';
-
-const ROTULO_DO_NIVEL: Record<Nivel, string> = {
-  OBRIGATORIO: 'Obrigatório',
-  OPCIONAL: 'Opcional',
-  INFORMATIVO: 'Informativo',
-};
 
 export function Numeros({ itens }: { itens: Array<[rotulo: string, valor: number]> }) {
   return (
@@ -41,6 +37,7 @@ export function Secao({
 }
 
 interface ComunicadoDaLista {
+  id: string;
   titulo: string;
   nivel: Nivel;
   inicioEvento: string | null;
@@ -48,13 +45,22 @@ interface ComunicadoDaLista {
   local: string | null;
 }
 
-export function LinhaDeComunicado({ comunicado }: { comunicado: ComunicadoDaLista }) {
+export function LinhaDeComunicado({
+  comunicado,
+  detalhe,
+}: {
+  comunicado: ComunicadoDaLista;
+  detalhe?: string;
+}) {
   return (
     <li className={estilos.linha}>
       <span className={estilos.nivel} data-nivel={comunicado.nivel}>
-        {ROTULO_DO_NIVEL[comunicado.nivel]}
+        {NIVEIS[comunicado.nivel]}
+        {detalhe !== undefined && ` · ${detalhe}`}
       </span>
-      <strong>{comunicado.titulo}</strong>
+      <Link href={`/comunicados/${comunicado.id}`} className={estilos.titulo}>
+        {comunicado.titulo}
+      </Link>
       <span className={estilos.quando}>
         {formatarPeriodo(comunicado.inicioEvento, comunicado.fimEvento)}
         {comunicado.local !== null && ` · ${comunicado.local}`}
