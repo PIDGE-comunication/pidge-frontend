@@ -12,18 +12,18 @@ const de = (status: Status, autor = 'eu') => ({ status, autor: { id: autor } });
 
 describe('acoesDaGestao', () => {
   it.each([
-    ['RASCUNHO', ['publicar', 'duplicar', 'excluir']],
-    ['PUBLICADO', ['despublicar', 'arquivar', 'duplicar', 'excluir']],
+    ['RASCUNHO', ['editar', 'publicar', 'duplicar', 'excluir']],
+    ['PUBLICADO', ['editar', 'despublicar', 'arquivar', 'duplicar', 'excluir']],
     ['ARQUIVADO', ['duplicar', 'excluir']],
   ] as const)('admin, no próprio %s', (status, esperado) => {
     expect(acoesDaGestao(de(status), eu, admin)).toEqual(esperado);
   });
 
   it.each([
-    ['RASCUNHO', ['solicitar', 'duplicar', 'excluir']],
+    ['RASCUNHO', ['editar', 'solicitar', 'duplicar', 'excluir']],
     ['AGUARDANDO_AUTORIZACAO', ['cancelarSolicitacao', 'duplicar', 'excluir']],
-    ['AUTORIZADO', ['publicar', 'duplicar', 'excluir']],
-    ['REJEITADO', ['duplicar', 'excluir']],
+    ['AUTORIZADO', ['editar', 'publicar', 'duplicar', 'excluir']],
+    ['REJEITADO', ['editar', 'duplicar', 'excluir']],
   ] as const)('grêmio, no próprio %s', (status, esperado) => {
     expect(acoesDaGestao(de(status), eu, gremio)).toEqual(esperado);
   });

@@ -24,12 +24,20 @@ function Lista() {
   const { estado } = useSessao();
   const params = useSearchParams();
   const gestao = estado.fase === 'dentro' && estado.eu.usuario.papel !== 'ALUNO';
+  const podeCriar = estado.fase === 'dentro' && estado.eu.permissoes.criarComunicado;
   const filtros = lerFiltros(params, gestao);
   const { dados, erro, recarregar } = useConsulta<Pagina<Comunicado>>(caminhoDaApi(filtros));
 
   return (
     <>
-      <h1 className="text-4xl">Comunicados</h1>
+      <div className={estilos.cabecalho}>
+        <h1 className="text-4xl">Comunicados</h1>
+        {podeCriar && (
+          <Link href="/comunicados/novo" className={estilos.novo}>
+            Novo comunicado
+          </Link>
+        )}
+      </div>
       {/* A chave remonta o formulário quando a URL muda pelo voltar do navegador. */}
       <FormularioDeFiltros key={urlDaLista(filtros)} filtros={filtros} gestao={gestao} />
       {dados === null ? (

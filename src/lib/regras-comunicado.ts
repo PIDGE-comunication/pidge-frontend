@@ -1,6 +1,7 @@
 import type { ComunicadoDetalhado, ItemDaAgenda, Permissoes, Status, Usuario } from './tipos';
 
 export type AcaoDaGestao =
+  | 'editar'
   | 'publicar'
   | 'solicitar'
   | 'cancelarSolicitacao'
@@ -25,6 +26,7 @@ export function acoesDaGestao(
   const dono = comunicado.autor.id === usuario.id || permissoes.editarComunicadoDeTerceiro;
   const { status } = comunicado;
   const acoes: AcaoDaGestao[] = [];
+  if (dono && EDITAVEIS.includes(status)) acoes.push('editar');
 
   // A API não diz o papel do autor nem quem solicitou: rascunho que não é do
   // grêmio e pedido de outra pessoa ela recusa, com mensagem própria.
@@ -42,6 +44,9 @@ export function acoesDaGestao(
   if (dono) acoes.push('excluir');
   return acoes;
 }
+
+/** Em AUTORIZADO, editar devolve a rascunho e invalida a autorização (§5.6). */
+export const EDITAVEIS: Status[] = ['RASCUNHO', 'REJEITADO', 'PUBLICADO', 'AUTORIZADO'];
 
 export type AcaoDoAluno = 'marcar' | 'desmarcar' | 'dispensar' | 'cancelarDispensa';
 

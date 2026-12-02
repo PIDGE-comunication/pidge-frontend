@@ -4,14 +4,15 @@ import { useRouter } from 'next/navigation';
 import { useState } from 'react';
 
 import estilos from '../comunicados.module.css';
+import { ListaDeConflitos } from '@/componentes/conflitos/conflitos';
 import { Dialogo } from '@/componentes/dialogo/dialogo';
 import { api, ErroDaApi } from '@/lib/api';
-import { formatarPeriodo } from '@/lib/formato';
 import { acoesDaGestao, type AcaoDaGestao } from '@/lib/regras-comunicado';
 import type { ComunicadoDetalhado, ConflitoPotencial, Permissoes, Usuario } from '@/lib/tipos';
 import { useAcao } from '@/lib/use-acao';
 
 const ROTULOS: Record<AcaoDaGestao, string> = {
+  editar: 'Editar',
   publicar: 'Publicar',
   solicitar: 'Solicitar autorização',
   cancelarSolicitacao: 'Cancelar solicitação',
@@ -47,6 +48,9 @@ export function AcoesDaGestao({ comunicado, usuario, permissoes, definir, recarr
 
   async function realizar(acao: AcaoDaGestao): Promise<void> {
     switch (acao) {
+      case 'editar':
+        router.push(`${base}/editar`);
+        return;
       case 'publicar':
         try {
           definir(
@@ -130,17 +134,7 @@ export function AcoesDaGestao({ comunicado, usuario, permissoes, definir, recarr
           {conflitos.length === 0 ? (
             <p>{CONSEQUENCIAS[confirmando]}</p>
           ) : (
-            <ul>
-              {conflitos.map((conflito) => (
-                <li key={conflito.comunicadoId}>
-                  <strong>{conflito.titulo}</strong>, de {conflito.autor.nome}
-                  <br />
-                  {formatarPeriodo(conflito.inicioEvento, conflito.fimEvento)} ·{' '}
-                  {conflito.minutosSobrepostos} min em comum · {conflito.alunosAfetados}{' '}
-                  {conflito.alunosAfetados === 1 ? 'aluno afetado' : 'alunos afetados'}
-                </li>
-              ))}
-            </ul>
+            <ListaDeConflitos conflitos={conflitos} />
           )}
         </Dialogo>
       )}

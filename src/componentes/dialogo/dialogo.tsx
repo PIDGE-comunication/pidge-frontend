@@ -39,6 +39,8 @@ export function Dialogo({ titulo, confirmar, ocupado, erro, aoConfirmar, aoFecha
       <form
         onSubmit={(evento) => {
           evento.preventDefault();
+          // Na árvore do React o submit sobe até um formulário de fora.
+          evento.stopPropagation();
           aoConfirmar();
         }}
       >
