@@ -30,7 +30,12 @@ export default function Painel() {
       {dados.papel === 'SUPER_ADMIN' && (
         <Secao titulo="Aguardando autorização" vazio="Nenhum pedido na fila.">
           {dados.filaDeAutorizacoes.map((pedido) => (
-            <LinhaDeComunicado key={pedido.id} comunicado={{ ...pedido.comunicado, local: null }} />
+            <LinhaDeComunicado
+              key={pedido.id}
+              comunicado={{ ...pedido.comunicado, local: null }}
+              detalhe={`pedido por ${pedido.solicitante.nome}`}
+              href={`/autorizacoes/${pedido.id}`}
+            />
           ))}
         </Secao>
       )}

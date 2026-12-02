@@ -13,6 +13,47 @@
   font-weight: 700;
 }
 
+.menu {
+  display: flex;
+  gap: 1rem;
+}
+
+/* No celular o menu desce para uma linha própria e o "Sair" não some. */
+@media (max-width: 30rem) {
+  .topo {
+    flex-wrap: wrap;
+    row-gap: 0;
+  }
+
+  .menu {
+    order: 1;
+    flex-basis: 100%;
+  }
+}
+
+.navegacao {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+.contagem {
+  min-width: 1.5rem;
+  margin-left: 0.375rem;
+  padding: 0 0.375rem;
+  border-radius: 999px;
+  background: var(--laranja-texto);
+  color: var(--superficie);
+  font-size: 0.875rem;
+  font-weight: 700;
+  line-height: 1.5rem;
+  text-align: center;
+}
+
+.navegacao:hover {
+  text-decoration: underline;
+}
+
 .nome {
   margin-left: auto;
   min-width: 0;

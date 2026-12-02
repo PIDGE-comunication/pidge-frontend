@@ -1,0 +1,65 @@
+.markdown {
+  font-size: 1.125rem;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+
+.markdown > * + * {
+  margin-top: 1rem;
+}
+
+.markdown h2,
+.markdown h3,
+.markdown h4 {
+  margin-top: 1.75rem;
+  line-height: 1.25;
+}
+
+.markdown h2 {
+  font-size: 1.5rem;
+}
+
+.markdown h3 {
+  font-size: 1.25rem;
+}
+
+.markdown ul,
+.markdown ol {
+  padding-left: 1.5rem;
+}
+
+.markdown ul {
+  list-style: disc;
+}
+
+.markdown ol {
+  list-style: decimal;
+}
+
+.markdown a {
+  color: var(--laranja-texto);
+  text-decoration: underline;
+}
+
+.markdown blockquote {
+  padding-left: 1rem;
+  border-left: 3px solid var(--linha);
+  color: var(--tinta-suave);
+}
+
+.markdown code {
+  font-family: ui-monospace, Consolas, monospace;
+  font-size: 0.95em;
+}
+
+.markdown pre {
+  padding: 1rem;
+  overflow-x: auto;
+  background: var(--superficie);
+  border: 1px solid var(--linha);
+}
+
+.markdown hr {
+  border: 0;
+  border-top: 1px solid var(--linha);
+}

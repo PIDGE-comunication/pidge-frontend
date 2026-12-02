@@ -100,17 +100,24 @@ interface Opcoes {
   publica?: boolean;
 }
 
-export async function api<T>(caminho: string, opcoes: Opcoes = {}): Promise<T> {
+async function requisitar(caminho: string, opcoes: Opcoes): Promise<Response> {
   const enviar = (): Promise<Response> => {
     const cabecalhos: Record<string, string> = {};
-    if (opcoes.corpo !== undefined) cabecalhos['Content-Type'] = 'application/json';
+    // FormData: o navegador põe o Content-Type com o separador do multipart.
+    const multipart = opcoes.corpo instanceof FormData;
+    if (opcoes.corpo !== undefined && !multipart) cabecalhos['Content-Type'] = 'application/json';
     if (token !== null && opcoes.publica !== true) {
       cabecalhos.Authorization = `Bearer ${token}`;
     }
     return chamar(caminho, {
       method: opcoes.metodo ?? 'GET',
       headers: cabecalhos,
-      body: opcoes.corpo === undefined ? undefined : JSON.stringify(opcoes.corpo),
+      body:
+        opcoes.corpo === undefined
+          ? undefined
+          : multipart
+            ? (opcoes.corpo as FormData)
+            : JSON.stringify(opcoes.corpo),
     });
   };
 
@@ -129,6 +136,16 @@ export async function api<T>(caminho: string, opcoes: Opcoes = {}): Promise<T> {
   }
 
   if (!resposta.ok) throw await lerErro(resposta);
+  return resposta;
+}
+
+/** Anexo: exige o token, então um link direto não abriria. */
+export async function baixar(caminho: string): Promise<Blob> {
+  return (await requisitar(caminho, {})).blob();
+}
+
+export async function api<T>(caminho: string, opcoes: Opcoes = {}): Promise<T> {
+  const resposta = await requisitar(caminho, opcoes);
   const texto = await resposta.text();
   return (texto === '' ? undefined : JSON.parse(texto)) as T;
 }

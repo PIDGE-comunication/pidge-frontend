@@ -4,10 +4,29 @@ type Esquemas = components['schemas'];
 
 export type Usuario = Esquemas['UsuarioDaResposta'];
 export type Papel = Usuario['papel'];
+export type Permissoes = Esquemas['PermissoesEfetivas'];
 export type RespostaDeLogin = Esquemas['RespostaDeLogin'];
 export type RespostaDeEu = Esquemas['RespostaDeEu'];
-export type Nivel = Esquemas['ComunicadoResumido']['nivel'];
+export type Comunicado = Esquemas['ComunicadoResumido'];
+export type ComunicadoDetalhado = Esquemas['ComunicadoDetalhado'];
+export type Anexo = Esquemas['AnexoDaResposta'];
+/** O contrato diz que `curso` nunca é nulo, mas em "todos os cursos" a API manda null. */
+export type Segmento = Omit<Esquemas['SegmentoDaResposta'], 'curso'> & {
+  curso: Esquemas['SegmentoDaResposta']['curso'] | null;
+};
+export type ItemDaAgenda = Esquemas['ItemDaAgenda'];
+export type ConflitoPotencial = Esquemas['ConflitoPotencial'];
+export type Nivel = Comunicado['nivel'];
+export type Status = Comunicado['status'];
 export type DashboardDoAluno = Esquemas['DashboardDoAluno'];
 export type DashboardDaGestao = Esquemas['DashboardDaGestao'];
 export type DashboardDoSuperAdmin = Esquemas['DashboardDoSuperAdmin'];
 export type Dashboard = DashboardDoAluno | DashboardDaGestao | DashboardDoSuperAdmin;
+
+export interface Pagina<T> {
+  dados: T[];
+  meta: { page: number; limite: number; total: number; totalPaginas: number };
+}
+export type Solicitacao = Esquemas['SolicitacaoDaResposta'];
+export type SolicitacaoDetalhada = Esquemas['SolicitacaoDetalhada'];
+export type StatusDaSolicitacao = Solicitacao['status'];
