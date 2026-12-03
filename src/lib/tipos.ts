@@ -44,3 +44,9 @@ export type Conflito = Omit<
   comunicadoB: ComunicadoEmConflito;
 };
 export type StatusDoConflito = Conflito['status'];
+export type Participante = Esquemas['Participante'];
+export type StatusDoParticipante = NonNullable<Participante['status']>;
+export type Metricas = Esquemas['MetricasDoComunicado'];
+export type Curso = Esquemas['CursoDaResposta'];
+export type Serie = NonNullable<Segmento['serie']>;
+export type Turno = NonNullable<Segmento['turno']>;

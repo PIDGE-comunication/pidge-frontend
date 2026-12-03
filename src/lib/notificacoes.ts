@@ -13,6 +13,7 @@ import { api } from './api';
 const ROTAS_PRONTAS = [
   /^\/comunicados\/[0-9a-f-]{36}$/,
   /^\/autorizacoes\/[0-9a-f-]{36}$/,
+  /^\/comunicados\/[0-9a-f-]{36}\/participantes$/,
   /^\/agenda$/,
   /^\/conflitos\?conflito=[0-9a-f-]{36}$/,
 ];

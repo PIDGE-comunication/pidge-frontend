@@ -59,3 +59,32 @@ export function comParametros(caminho: string, params: Record<string, string | n
   const texto = busca.toString();
   return texto === '' ? caminho : `${caminho}?${texto}`;
 }
+
+/** `<select>` de filtro: vazio é "todos". */
+export function Selecao({
+  nome,
+  rotulo,
+  valor,
+  opcoes,
+  todos = 'Todos',
+}: {
+  nome: string;
+  rotulo: string;
+  valor: string;
+  opcoes: Readonly<Record<string, string>>;
+  todos?: string;
+}) {
+  return (
+    <label>
+      {rotulo}
+      <select name={nome} defaultValue={valor}>
+        <option value="">{todos}</option>
+        {Object.entries(opcoes).map(([chave, texto]) => (
+          <option key={chave} value={chave}>
+            {texto}
+          </option>
+        ))}
+      </select>
+    </label>
+  );
+}

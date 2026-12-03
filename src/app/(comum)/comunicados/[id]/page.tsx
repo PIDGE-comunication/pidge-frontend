@@ -47,6 +47,11 @@ function Detalhe({ id }: { id: string }) {
               recarregar={recarregar}
             />
           )}
+          {!aluno && ['PUBLICADO', 'ARQUIVADO'].includes(comunicado.status) && (
+            <Link href={`/comunicados/${comunicado.id}/participantes`} className={estilos.voltar}>
+              Ver quem leu e participou
+            </Link>
+          )}
         </article>
       )}
     </>

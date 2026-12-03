@@ -1,4 +1,11 @@
-import type { Nivel, Segmento, Status, StatusDaSolicitacao, StatusDoConflito } from './tipos';
+import type {
+  Nivel,
+  Segmento,
+  Status,
+  StatusDaSolicitacao,
+  StatusDoConflito,
+  StatusDoParticipante,
+} from './tipos';
 
 export const NIVEIS: Record<Nivel, string> = {
   OBRIGATORIO: 'Obrigatório',
@@ -41,3 +48,14 @@ export const STATUS_DO_CONFLITO: Record<StatusDoConflito, string> = {
   RESOLVIDO: 'Resolvidos',
   CONVIVENCIA_AUTORIZADA: 'Convivência autorizada',
 };
+
+export const STATUS_DO_PARTICIPANTE: Record<StatusDoParticipante, string> = {
+  CONFIRMADO: 'Confirmado',
+  DISPENSADO: 'Dispensado',
+  NAO_MARCADO: 'Não marcou',
+};
+
+/** Para os `<select>`: "manhã" vira "Manhã". */
+export const TURNOS_MAIUSCULOS = Object.fromEntries(
+  Object.entries(TURNOS).map(([chave, texto]) => [chave, texto.charAt(0).toUpperCase() + texto.slice(1)]),
+) as Record<keyof typeof TURNOS, string>;

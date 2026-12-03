@@ -9,9 +9,8 @@ it('só leva a telas que existem', () => {
   expect(linkDisponivel(`/autorizacoes/${id}`)).toBe(`/autorizacoes/${id}`);
   expect(linkDisponivel('/agenda')).toBe('/agenda');
   expect(linkDisponivel(`/conflitos?conflito=${id}`)).toBe(`/conflitos?conflito=${id}`);
-  for (const ainda of [`/comunicados/${id}/participantes`]) {
-    expect(linkDisponivel(ainda)).toBeNull();
-  }
+  expect(linkDisponivel(`/comunicados/${id}/participantes`)).toBe(`/comunicados/${id}/participantes`);
+  expect(linkDisponivel('/rota-que-nao-existe')).toBeNull();
   expect(linkDisponivel(null)).toBeNull();
   expect(linkDisponivel('https://fora.example/comunicados/' + id)).toBeNull();
 });
