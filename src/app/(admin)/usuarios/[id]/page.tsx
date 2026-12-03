@@ -87,7 +87,10 @@ function Cabecalho({ usuario }: { usuario: UsuarioDetalhado }) {
           : usuario.ultimoLoginEm === null
             ? 'nunca entrou'
             : `último acesso em ${formatarMomento(usuario.ultimoLoginEm)}`}{' '}
-        · conta criada em {formatarMomento(usuario.criadoEm)}
+        · conta criada em {formatarMomento(usuario.criadoEm)} ·{' '}
+        <Link href={`/auditoria?atorId=${usuario.id}`} className={lista.link}>
+          o que esta pessoa fez
+        </Link>
       </p>
     </>
   );

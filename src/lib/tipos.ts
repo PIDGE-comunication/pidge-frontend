@@ -58,3 +58,9 @@ export type ResultadoDaImportacao = Esquemas['ResultadoDaImportacao'];
 export type EntregaPendente = Esquemas['EntregaPendenteDaFila'];
 export type ItemDeAgendaAuditado = Esquemas['ItemDeAgendaAuditado'];
 export type AnoLetivo = Esquemas['AnoLetivoDaResposta'];
+/** O contrato diz que `ator` nunca é nulo, mas login falho e a rotina não têm ator. */
+export type LogDeAuditoria = Omit<Esquemas['LogDeAuditoria'], 'ator' | 'payloadAntes' | 'payloadDepois'> & {
+  ator: Esquemas['LogDeAuditoria']['ator'] | null;
+  payloadAntes: Record<string, unknown> | null;
+  payloadDepois: Record<string, unknown> | null;
+};

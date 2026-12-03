@@ -75,3 +75,37 @@ export function codigoDaTurma(matricula: Pick<MatriculaDoAluno, 'curso' | 'serie
   const turno = { MANHA: 'M', TARDE: 'T', NOITE: 'N', INTEGRAL: 'I' }[matricula.turno];
   return `${matricula.curso.sigla}${serie}${turno}`;
 }
+
+export const ACOES_DE_AUDITORIA = {
+  LOGIN_FALHOU: 'Login recusado',
+  USUARIO_CRIADO: 'Conta criada',
+  USUARIO_ATUALIZADO: 'Conta alterada',
+  USUARIO_CREDENCIAIS_ALTERADAS: 'Matrícula ou e-mail alterado',
+  USUARIO_SENHA_RESETADA: 'Senha provisória gerada',
+  USUARIO_STATUS_ALTERADO: 'Conta ativada ou desativada',
+  USUARIO_EXCLUIDO: 'Conta excluída',
+  USUARIOS_IMPORTADOS: 'Planilha importada',
+  COMUNICADO_PUBLICADO: 'Comunicado publicado',
+  COMUNICADO_EDITADO: 'Publicado editado',
+  COMUNICADO_DESPUBLICADO: 'Comunicado despublicado',
+  COMUNICADO_ARQUIVADO: 'Comunicado arquivado',
+  COMUNICADO_EXCLUIDO: 'Comunicado excluído',
+  PARTICIPANTES_EXPORTADOS: 'Lista de participantes baixada',
+  DISPENSA_REGISTRADA: 'Dispensa pedida',
+  DISPENSA_CANCELADA: 'Dispensa cancelada',
+  CONFLITO_REGISTRADO: 'Conflito registrado',
+  CONFLITO_CONVIVENCIA_AUTORIZADA: 'Convivência autorizada',
+  AUTORIZACAO_SOLICITADA: 'Autorização pedida',
+  AUTORIZACAO_CANCELADA: 'Pedido de autorização cancelado',
+  AUTORIZACAO_APROVADA: 'Autorização aprovada',
+  AUTORIZACAO_RECUSADA: 'Autorização recusada',
+} as const;
+
+export const ENTIDADES_DE_AUDITORIA = {
+  Usuario: 'Conta',
+  ImportacaoDeUsuarios: 'Importação',
+  Comunicado: 'Comunicado',
+  ItemAgenda: 'Agenda do aluno',
+  Conflito: 'Conflito',
+  SolicitacaoAutorizacao: 'Pedido de autorização',
+} as const;

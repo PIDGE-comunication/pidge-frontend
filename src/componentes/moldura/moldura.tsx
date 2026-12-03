@@ -9,7 +9,7 @@ import { api, ErroDaApi } from '@/lib/api';
 import { useNaoLidas } from '@/lib/notificacoes';
 import { paginaInicial, useSessao } from '@/lib/sessao';
 
-/** Cabeçalho das páginas de quem entrou. Só leva a páginas que já existem. */
+/** Cabeçalho das páginas de quem entrou: cada papel vê o que pode abrir (§7). */
 export function Moldura({ children }: { children: ReactNode }) {
   const { estado, sair } = useSessao();
   const [erro, setErro] = useState<string | null>(null);
@@ -65,6 +65,11 @@ export function Moldura({ children }: { children: ReactNode }) {
           {estado.eu.permissoes.gerenciarCursos && (
             <Link href="/cursos" className={estilos.navegacao}>
               Cursos
+            </Link>
+          )}
+          {estado.eu.permissoes.verAuditoria && (
+            <Link href="/auditoria" className={estilos.navegacao}>
+              Auditoria
             </Link>
           )}
           <LinkDasNotificacoes />

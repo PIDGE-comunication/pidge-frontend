@@ -6,9 +6,8 @@ import { useEffect, useState } from 'react';
 import { api } from './api';
 
 /**
- * Para onde a notificação pode levar hoje. A API aponta também para telas que
- * o front ainda não tem (agenda, conflitos, participantes): sem página, a
- * notificação aparece sem link, em vez de levar a um 404.
+ * Para onde a notificação pode levar (§5.10.1). Link que não casa com uma tela
+ * conhecida aparece sem link, em vez de levar a um 404.
  */
 const ROTAS_PRONTAS = [
   /^\/comunicados\/[0-9a-f-]{36}$/,

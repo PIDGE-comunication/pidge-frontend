@@ -134,6 +134,13 @@ a.titulo:hover {
   font-weight: 400;
 }
 
+.filtros .caixa {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  gap: 0.5rem;
+}
+
 .filtros button {
   min-height: 44px;
   padding: 0 1.25rem;
