@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import type { ReactNode } from 'react';
 
 import estilos from './lista.module.css';
 
@@ -85,6 +86,32 @@ export function Selecao({
           </option>
         ))}
       </select>
+    </label>
+  );
+}
+
+/** Rótulo, controle e as mensagens da API para o campo. */
+export function CampoDaPagina({
+  rotulo,
+  ajuda,
+  erros,
+  children,
+}: {
+  rotulo: string;
+  ajuda?: string;
+  erros?: string[];
+  children: ReactNode;
+}) {
+  return (
+    <label className={estilos.campo}>
+      <span>{rotulo}</span>
+      {children}
+      {ajuda !== undefined && <small>{ajuda}</small>}
+      {erros !== undefined && erros.length > 0 && (
+        <small role="alert" className={estilos.erro}>
+          {erros.join(' ')}
+        </small>
+      )}
     </label>
   );
 }

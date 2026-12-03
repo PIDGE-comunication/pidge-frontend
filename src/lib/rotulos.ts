@@ -1,5 +1,7 @@
 import type {
+  MatriculaDoAluno,
   Nivel,
+  Papel,
   Segmento,
   Status,
   StatusDaSolicitacao,
@@ -59,3 +61,17 @@ export const STATUS_DO_PARTICIPANTE: Record<StatusDoParticipante, string> = {
 export const TURNOS_MAIUSCULOS = Object.fromEntries(
   Object.entries(TURNOS).map(([chave, texto]) => [chave, texto.charAt(0).toUpperCase() + texto.slice(1)]),
 ) as Record<keyof typeof TURNOS, string>;
+
+export const PAPEIS: Record<Papel, string> = {
+  SUPER_ADMIN: 'Super Admin',
+  ADMIN: 'Administração',
+  GREMIO: 'Grêmio',
+  ALUNO: 'Aluno',
+};
+
+/** "DS1M", no formato que a escola usa (§5.9.1). */
+export function codigoDaTurma(matricula: Pick<MatriculaDoAluno, 'curso' | 'serie' | 'turno'>): string {
+  const serie = { PRIMEIRO: '1', SEGUNDO: '2', TERCEIRO: '3' }[matricula.serie];
+  const turno = { MANHA: 'M', TARDE: 'T', NOITE: 'N', INTEGRAL: 'I' }[matricula.turno];
+  return `${matricula.curso.sigla}${serie}${turno}`;
+}

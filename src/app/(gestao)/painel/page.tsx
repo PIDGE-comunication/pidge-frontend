@@ -1,5 +1,8 @@
 'use client';
 
+import Link from 'next/link';
+
+import estilos from '@/componentes/painel/painel.module.css';
 import { Espera, LinhaDeComunicado, Numeros, Secao } from '@/componentes/painel/painel';
 import { useDashboard } from '@/lib/use-dashboard';
 
@@ -27,6 +30,11 @@ export default function Painel() {
             : []),
         ]}
       />
+      {dados.papel === 'SUPER_ADMIN' && dados.entregasPendentes > 0 && (
+        <Link href="/usuarios/entregas" className={estilos.mais}>
+          Entregar as senhas pendentes
+        </Link>
+      )}
       {dados.papel === 'SUPER_ADMIN' && (
         <Secao titulo="Aguardando autorização" vazio="Nenhum pedido na fila.">
           {dados.filaDeAutorizacoes.map((pedido) => (

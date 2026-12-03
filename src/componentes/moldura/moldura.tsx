@@ -57,6 +57,11 @@ export function Moldura({ children }: { children: ReactNode }) {
               plural="pedidos na fila"
             />
           )}
+          {estado.eu.permissoes.gerenciarContas && (
+            <Link href="/usuarios" className={estilos.navegacao}>
+              Usuários
+            </Link>
+          )}
           <LinkDasNotificacoes />
         </nav>
         <span className={estilos.nome}>{usuario.nome}</span>

@@ -10,6 +10,8 @@ import { mensagemDe } from './use-consulta';
 export function useAcao(): {
   ocupado: boolean;
   erro: string | null;
+  /** Mensagens por campo, quando a API recusou a validação. */
+  campos: Record<string, string[]>;
   executar: (acao: () => Promise<void>) => Promise<boolean>;
   limparErro: () => void;
 } {
@@ -17,6 +19,7 @@ export function useAcao(): {
   const emCurso = useRef(false);
   const [ocupado, setOcupado] = useState(false);
   const [erro, setErro] = useState<string | null>(null);
+  const [campos, setCampos] = useState<Record<string, string[]>>({});
 
   const executar = useCallback(
     async (acao: () => Promise<void>): Promise<boolean> => {
@@ -24,12 +27,16 @@ export function useAcao(): {
       emCurso.current = true;
       setOcupado(true);
       setErro(null);
+      setCampos({});
       try {
         await acao();
         return true;
       } catch (motivo) {
         if (motivo instanceof ErroDaApi && motivo.status === 401) esquecer();
-        else setErro(mensagemDe(motivo));
+        else {
+          setErro(mensagemDe(motivo));
+          if (motivo instanceof ErroDaApi) setCampos(motivo.campos);
+        }
         return false;
       } finally {
         emCurso.current = false;
@@ -39,5 +46,9 @@ export function useAcao(): {
     [esquecer],
   );
 
-  return { ocupado, erro, executar, limparErro: useCallback(() => setErro(null), []) };
+  const limparErro = useCallback(() => {
+    setErro(null);
+    setCampos({});
+  }, []);
+  return { ocupado, erro, campos, executar, limparErro };
 }

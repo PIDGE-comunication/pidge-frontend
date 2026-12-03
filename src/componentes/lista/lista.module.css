@@ -296,3 +296,15 @@ a.titulo:hover {
   letter-spacing: 0.05em;
   user-select: all;
 }
+
+/* Um bloco depois do outro na mesma página. */
+.secao {
+  margin-top: 2rem;
+}
+
+.secao > h2 {
+  margin-bottom: 0.75rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--tinta);
+  font-size: 1.5rem;
+}
