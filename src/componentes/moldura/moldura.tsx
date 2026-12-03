@@ -62,6 +62,11 @@ export function Moldura({ children }: { children: ReactNode }) {
               Usuários
             </Link>
           )}
+          {estado.eu.permissoes.gerenciarCursos && (
+            <Link href="/cursos" className={estilos.navegacao}>
+              Cursos
+            </Link>
+          )}
           <LinkDasNotificacoes />
         </nav>
         <span className={estilos.nome}>{usuario.nome}</span>
