@@ -10,6 +10,14 @@ pnpm test
 pnpm build
 ```
 
+## Produção
+
+Não sobe sozinho: o `docker-compose.producao.yml` do `pidge-backend` constrói
+este `Dockerfile` (clone os dois repositórios lado a lado) e põe o Next atrás do
+mesmo Caddy da API, no mesmo domínio. O passo a passo é o
+`docs/implantacao.md` de lá. O build usa `output: 'standalone'`; em produção não
+há rewrite de `/api`, quem separa é o Caddy.
+
 ## Contrato
 
 `docs/openapi.json` é cópia do gerado em `pidge-backend` (`pnpm openapi:gerar`).
