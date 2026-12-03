@@ -30,3 +30,17 @@ export interface Pagina<T> {
 export type Solicitacao = Esquemas['SolicitacaoDaResposta'];
 export type SolicitacaoDetalhada = Esquemas['SolicitacaoDetalhada'];
 export type StatusDaSolicitacao = Solicitacao['status'];
+
+type ComunicadoEmConflito = Omit<Esquemas['ComunicadoEmConflito'], 'segmentos'> & {
+  segmentos: Segmento[];
+};
+/** O contrato diz que `resolvidoPor` nunca é nulo, mas o pendente vem com null. */
+export type Conflito = Omit<
+  Esquemas['ConflitoDaResposta'],
+  'resolvidoPor' | 'comunicadoA' | 'comunicadoB'
+> & {
+  resolvidoPor: Esquemas['ConflitoDaResposta']['resolvidoPor'] | null;
+  comunicadoA: ComunicadoEmConflito;
+  comunicadoB: ComunicadoEmConflito;
+};
+export type StatusDoConflito = Conflito['status'];

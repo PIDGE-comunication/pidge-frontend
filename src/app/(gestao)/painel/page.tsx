@@ -39,6 +39,21 @@ export default function Painel() {
           ))}
         </Secao>
       )}
+      {dados.papel === 'SUPER_ADMIN' && (
+        <Secao titulo="Conflitos pendentes" vazio="Nenhum conflito de agenda pendente.">
+          {dados.conflitosRecentes.map((conflito) => (
+            <LinhaDeComunicado
+              key={conflito.id}
+              comunicado={{
+                ...conflito.comunicadoA,
+                titulo: `${conflito.comunicadoA.titulo} × ${conflito.comunicadoB.titulo}`,
+              }}
+              detalhe={`${conflito.alunosAfetados} ${conflito.alunosAfetados === 1 ? 'aluno afetado' : 'alunos afetados'}`}
+              href={`/conflitos?conflito=${conflito.id}`}
+            />
+          ))}
+        </Secao>
+      )}
       <Secao titulo="Meus próximos eventos" vazio="Nenhum evento publicado por vir.">
         {dados.proximosEventos.map((comunicado) => (
           <LinhaDeComunicado key={comunicado.id} comunicado={comunicado} />

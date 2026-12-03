@@ -14,6 +14,7 @@ const ROTAS_PRONTAS = [
   /^\/comunicados\/[0-9a-f-]{36}$/,
   /^\/autorizacoes\/[0-9a-f-]{36}$/,
   /^\/agenda$/,
+  /^\/conflitos\?conflito=[0-9a-f-]{36}$/,
 ];
 
 export function linkDisponivel(link: string | null): string | null {

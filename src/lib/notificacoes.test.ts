@@ -8,7 +8,8 @@ it('só leva a telas que existem', () => {
   expect(linkDisponivel(`/comunicados/${id}`)).toBe(`/comunicados/${id}`);
   expect(linkDisponivel(`/autorizacoes/${id}`)).toBe(`/autorizacoes/${id}`);
   expect(linkDisponivel('/agenda')).toBe('/agenda');
-  for (const ainda of [`/conflitos?conflito=${id}`, `/comunicados/${id}/participantes`]) {
+  expect(linkDisponivel(`/conflitos?conflito=${id}`)).toBe(`/conflitos?conflito=${id}`);
+  for (const ainda of [`/comunicados/${id}/participantes`]) {
     expect(linkDisponivel(ainda)).toBeNull();
   }
   expect(linkDisponivel(null)).toBeNull();

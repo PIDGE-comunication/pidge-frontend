@@ -1,4 +1,4 @@
-import type { Nivel, Segmento, Status, StatusDaSolicitacao } from './tipos';
+import type { Nivel, Segmento, Status, StatusDaSolicitacao, StatusDoConflito } from './tipos';
 
 export const NIVEIS: Record<Nivel, string> = {
   OBRIGATORIO: 'Obrigatório',
@@ -34,4 +34,10 @@ export const STATUS_DA_SOLICITACAO: Record<StatusDaSolicitacao, string> = {
   RECUSADA: 'Recusada',
   // Pelo grêmio ou porque o comunicado foi excluído: a API não diz qual.
   CANCELADA: 'Cancelada',
+};
+
+export const STATUS_DO_CONFLITO: Record<StatusDoConflito, string> = {
+  PENDENTE: 'Pendentes',
+  RESOLVIDO: 'Resolvidos',
+  CONVIVENCIA_AUTORIZADA: 'Convivência autorizada',
 };

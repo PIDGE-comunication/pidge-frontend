@@ -15,7 +15,8 @@
 
 .menu {
   display: flex;
-  gap: 1rem;
+  flex-wrap: wrap;
+  column-gap: 1rem;
 }
 
 /* No celular o menu desce para uma linha própria e o "Sair" não some. */
