@@ -7,6 +7,8 @@ import type { NextConfig } from 'next';
  */
 const config: NextConfig = {
   poweredByHeader: false,
+  // Só o necessário para rodar, sem node_modules inteiro: é o que vai na imagem.
+  output: 'standalone',
   async rewrites() {
     if (process.env.NODE_ENV === 'production') return [];
     const api = process.env.API_URL ?? 'http://localhost:3333';

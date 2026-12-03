@@ -1,0 +1,2 @@
+# Roda dentro de contêiner Linux: CRLF quebraria, mesmo com autocrlf no Windows.
+Dockerfile text eol=lf
