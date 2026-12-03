@@ -122,14 +122,19 @@ const nomeDoDia = new Intl.DateTimeFormat('pt-BR', {
 });
 const curto = new Intl.DateTimeFormat('pt-BR', { timeZone: 'UTC', day: 'numeric', month: 'short' });
 
+/** Só a primeira letra: "terça-feira, 8 de dezembro" vira "Terça-feira, 8 de dezembro". */
+function maiuscula(texto: string): string {
+  return texto.charAt(0).toUpperCase() + texto.slice(1);
+}
+
 export function tituloDoPeriodo(visao: Exclude<Visao, 'lista'>, dia: string): string {
-  if (visao === 'mes') return nomeDoMes.format(emUtc(dia));
+  if (visao === 'mes') return maiuscula(nomeDoMes.format(emUtc(dia)));
   const domingo = somarDias(dia, -diaDaSemana(dia));
   return `${curto.format(emUtc(domingo))} a ${curto.format(emUtc(somarDias(domingo, 6)))}`;
 }
 
 export function rotuloDoDia(dia: string): string {
-  return nomeDoDia.format(emUtc(dia));
+  return maiuscula(nomeDoDia.format(emUtc(dia)));
 }
 
 export const DIAS_DA_SEMANA = ['dom', 'seg', 'ter', 'qua', 'qui', 'sex', 'sáb'];

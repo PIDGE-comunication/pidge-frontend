@@ -236,6 +236,12 @@ a.titulo:hover {
   white-space: nowrap;
 }
 
+.tabela tbody th {
+  border-bottom-color: var(--linha);
+  color: var(--tinta);
+  font-size: 1rem;
+}
+
 .tabela td[data-numero],
 .tabela th[data-numero] {
   text-align: right;

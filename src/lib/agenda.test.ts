@@ -7,6 +7,7 @@ import {
   inicioDoDia,
   lerDia,
   periodo,
+  rotuloDoDia,
   somarMeses,
   tituloDoPeriodo,
 } from './agenda';
@@ -85,6 +86,7 @@ describe('diasDoEvento', () => {
 });
 
 it('títulos', () => {
-  expect(tituloDoPeriodo('mes', '2026-12-17')).toBe('dezembro de 2026');
+  expect(tituloDoPeriodo('mes', '2026-12-17')).toBe('Dezembro de 2026');
   expect(tituloDoPeriodo('semana', '2026-12-03')).toBe('29 de nov. a 5 de dez.');
+  expect(rotuloDoDia('2026-12-08')).toBe('Terça-feira, 8 de dezembro');
 });

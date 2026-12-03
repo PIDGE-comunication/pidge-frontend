@@ -183,7 +183,7 @@ function Lista({ base, nivel }: { base: string; nivel: Nivel }) {
     comFiltros(`${base}/participantes`, { ...filtros, ...extra });
 
   return (
-    <section aria-labelledby="participantes">
+    <section aria-labelledby="participantes" className={lista.secao}>
       <div className={lista.cabecalho}>
         <h2 id="participantes" className="text-2xl">
           Alunos

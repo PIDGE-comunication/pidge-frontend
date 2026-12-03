@@ -31,5 +31,19 @@ Depois de copiar a versão nova, rode `pnpm contrato`: os tipos de
 
 ## Pronto
 
-Login, primeiro acesso, `/inicio` do aluno, `/painel` da gestão e do Super Admin,
-e `/comunicados`: lista com filtros e detalhe com as ações de cada papel.
+Todas as rotas da §8 da especificação:
+
+- **Acesso:** login, primeiro acesso, esqueci a senha (vai para a fila do Super
+  Admin, §10 item 3) e redefinir senha.
+- **Aluno:** `/inicio`, `/comunicados` com marcar e dispensar, e `/agenda` em
+  mês, semana e lista, com o `.ics`.
+- **Gestão:** `/painel`, `/comunicados` (criar, editar, publicar, pedir
+  autorização), `/comunicados/:id/participantes` com métricas e exportação, e
+  `/conflitos`.
+- **Super Admin:** `/autorizacoes`, `/usuarios` (lista, novo, importar, detalhe
+  e a fila de senhas a entregar), `/cursos` com os anos letivos e
+  `/auditoria`.
+- `/notificacoes` para todos.
+
+`src/componentes/lista` tem as peças das telas de lista (abas, paginação,
+filtros, tabela, formulário); `src/lib/filtros.ts` lê filtros da URL.
