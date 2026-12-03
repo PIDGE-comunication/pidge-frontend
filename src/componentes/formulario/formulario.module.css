@@ -68,3 +68,11 @@
   opacity: 0.6;
   cursor: wait;
 }
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--laranja-texto);
+  text-decoration: underline;
+}

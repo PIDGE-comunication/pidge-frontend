@@ -1,5 +1,8 @@
 'use client';
 
+import Link from 'next/link';
+
+import estilos from '@/componentes/painel/painel.module.css';
 import { Espera, LinhaDeComunicado, Numeros, Secao } from '@/componentes/painel/painel';
 import { useDashboard } from '@/lib/use-dashboard';
 
@@ -21,6 +24,9 @@ export default function InicioDoAluno() {
           <LinhaDeComunicado key={item.id} comunicado={item.comunicado} />
         ))}
       </Secao>
+      <Link href="/agenda" className={estilos.mais}>
+        Ver a agenda completa
+      </Link>
       <Secao titulo="Ainda não lidos" vazio="Você leu todos os comunicados.">
         {dados.naoLidos.map((comunicado) => (
           <LinhaDeComunicado key={comunicado.id} comunicado={comunicado} />

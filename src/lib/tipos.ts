@@ -30,3 +30,37 @@ export interface Pagina<T> {
 export type Solicitacao = Esquemas['SolicitacaoDaResposta'];
 export type SolicitacaoDetalhada = Esquemas['SolicitacaoDetalhada'];
 export type StatusDaSolicitacao = Solicitacao['status'];
+
+type ComunicadoEmConflito = Omit<Esquemas['ComunicadoEmConflito'], 'segmentos'> & {
+  segmentos: Segmento[];
+};
+/** O contrato diz que `resolvidoPor` nunca é nulo, mas o pendente vem com null. */
+export type Conflito = Omit<
+  Esquemas['ConflitoDaResposta'],
+  'resolvidoPor' | 'comunicadoA' | 'comunicadoB'
+> & {
+  resolvidoPor: Esquemas['ConflitoDaResposta']['resolvidoPor'] | null;
+  comunicadoA: ComunicadoEmConflito;
+  comunicadoB: ComunicadoEmConflito;
+};
+export type StatusDoConflito = Conflito['status'];
+export type Participante = Esquemas['Participante'];
+export type StatusDoParticipante = NonNullable<Participante['status']>;
+export type Metricas = Esquemas['MetricasDoComunicado'];
+export type Curso = Esquemas['CursoDaResposta'];
+export type Serie = NonNullable<Segmento['serie']>;
+export type Turno = NonNullable<Segmento['turno']>;
+export type UsuarioResumido = Esquemas['UsuarioResumido'];
+export type UsuarioDetalhado = Esquemas['UsuarioDetalhado'];
+export type MatriculaDoAluno = Esquemas['MatriculaDoAluno'];
+export type UsuarioCriado = Esquemas['UsuarioCriado'];
+export type ResultadoDaImportacao = Esquemas['ResultadoDaImportacao'];
+export type EntregaPendente = Esquemas['EntregaPendenteDaFila'];
+export type ItemDeAgendaAuditado = Esquemas['ItemDeAgendaAuditado'];
+export type AnoLetivo = Esquemas['AnoLetivoDaResposta'];
+/** O contrato diz que `ator` nunca é nulo, mas login falho e a rotina não têm ator. */
+export type LogDeAuditoria = Omit<Esquemas['LogDeAuditoria'], 'ator' | 'payloadAntes' | 'payloadDepois'> & {
+  ator: Esquemas['LogDeAuditoria']['ator'] | null;
+  payloadAntes: Record<string, unknown> | null;
+  payloadDepois: Record<string, unknown> | null;
+};

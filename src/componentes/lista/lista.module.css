@@ -1,0 +1,323 @@
+/* Peças comuns das telas de lista e de detalhe da gestão. */
+
+.cabecalho {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.explicacao,
+.detalhe,
+.vazio,
+.paginacao,
+.total {
+  color: var(--tinta-suave);
+}
+
+.explicacao {
+  max-width: 46rem;
+  margin: 0.75rem 0 1.5rem;
+}
+
+.abas {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 1.5rem;
+  border-bottom: 1px solid var(--tinta);
+}
+
+.abas a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-bottom: -1px;
+  border-bottom: 3px solid transparent;
+}
+
+.abas a[aria-current='page'] {
+  border-bottom-color: var(--laranja);
+  font-weight: 700;
+}
+
+.vazio {
+  padding: 1.5rem 0;
+}
+
+.item {
+  display: grid;
+  gap: 0.25rem;
+  padding: 1rem 0;
+  border-bottom: 1px solid var(--linha);
+  overflow-wrap: anywhere;
+}
+
+.item[aria-current='true'] {
+  margin: 0 -0.75rem;
+  padding: 1rem 0.75rem;
+  background: var(--superficie);
+  box-shadow: inset 3px 0 var(--laranja);
+}
+
+.linhaFina {
+  font-size: 0.875rem;
+  color: var(--tinta-suave);
+}
+
+.linhaFina[data-destaque] {
+  color: var(--laranja-texto);
+  font-weight: 700;
+}
+
+.titulo {
+  font-weight: 700;
+}
+
+a.titulo:hover {
+  text-decoration: underline;
+}
+
+.paginacao {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  margin-top: 1.5rem;
+}
+
+.paginacao a,
+.link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--laranja-texto);
+  text-decoration: underline;
+}
+
+.botaoLink {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 1.25rem;
+  background: var(--laranja-claro);
+  font-weight: 700;
+}
+
+/* Filtros: a mesma barra de /comunicados. */
+.filtros {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 1rem;
+  margin: 1.5rem 0;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid var(--tinta);
+}
+
+.filtros label {
+  display: grid;
+  gap: 0.25rem;
+  font-weight: 700;
+}
+
+.filtros .busca {
+  flex: 1 1 14rem;
+}
+
+.filtros input:not([type='checkbox']),
+.filtros select {
+  width: 100%;
+  min-height: 44px;
+  padding: 0 0.75rem;
+  border: 1px solid var(--tinta-suave);
+  background: var(--superficie);
+  font-weight: 400;
+}
+
+.filtros .caixa {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  gap: 0.5rem;
+}
+
+.filtros button {
+  min-height: 44px;
+  padding: 0 1.25rem;
+  background: var(--laranja-claro);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.filtros a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--laranja-texto);
+  text-decoration: underline;
+}
+
+/* Bloco de destaque: o item aberto, um resultado, uma senha a entregar. */
+.quadro {
+  display: grid;
+  gap: 0.75rem;
+  max-width: 46rem;
+  margin: 1rem 0 1.5rem;
+  padding: 1rem;
+  border-left: 3px solid var(--laranja);
+  background: var(--superficie);
+  overflow-wrap: anywhere;
+}
+
+.quadro h2 {
+  font-size: 1.375rem;
+}
+
+.acoes {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.acoes button,
+.botao {
+  min-height: 44px;
+  padding: 0 1.25rem;
+  border: 1px solid var(--tinta-suave);
+  cursor: pointer;
+}
+
+.acoes .principal,
+.botao.principal {
+  border-color: var(--laranja-claro);
+  background: var(--laranja-claro);
+  font-weight: 700;
+}
+
+.acoes button:disabled,
+.botao:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.erro {
+  flex-basis: 100%;
+  color: var(--erro);
+}
+
+.sucesso {
+  flex-basis: 100%;
+}
+
+/* Tabela que no celular rola de lado, em vez de espremer as colunas. */
+.rolagem {
+  overflow-x: auto;
+}
+
+.tabela {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+
+.tabela th,
+.tabela td {
+  padding: 0.625rem 0.75rem 0.625rem 0;
+  border-bottom: 1px solid var(--linha);
+  text-align: left;
+  vertical-align: top;
+}
+
+.tabela th {
+  border-bottom-color: var(--tinta);
+  font-size: 0.875rem;
+  color: var(--tinta-suave);
+  white-space: nowrap;
+}
+
+.tabela tbody th {
+  border-bottom-color: var(--linha);
+  color: var(--tinta);
+  font-size: 1rem;
+}
+
+.tabela td[data-numero],
+.tabela th[data-numero] {
+  text-align: right;
+}
+
+/* Formulário de página (não o de acesso, que é estreito e centralizado). */
+.formulario {
+  display: grid;
+  gap: 1.25rem;
+  max-width: 34rem;
+}
+
+.formulario fieldset {
+  display: grid;
+  gap: 1rem;
+  padding: 1rem;
+  border: 1px solid var(--linha);
+}
+
+.formulario legend {
+  padding: 0 0.25rem;
+  font-weight: 700;
+}
+
+.campo {
+  display: grid;
+  gap: 0.375rem;
+}
+
+.campo > span {
+  font-weight: 700;
+}
+
+.campo input,
+.campo select,
+.campo textarea {
+  min-height: 44px;
+  padding: 0 0.75rem;
+  border: 1px solid var(--tinta-suave);
+  background: var(--superficie);
+  font-size: 1rem;
+}
+
+.campo textarea {
+  min-height: 6rem;
+  padding: 0.5rem 0.75rem;
+}
+
+.campo [aria-invalid='true'] {
+  border-color: var(--erro);
+}
+
+.campo small {
+  color: var(--tinta-suave);
+}
+
+.campo .erro {
+  font-size: 0.9375rem;
+}
+
+.senha {
+  font-family: ui-monospace, 'Liberation Mono', monospace;
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  user-select: all;
+}
+
+/* Um bloco depois do outro na mesma página. */
+.secao {
+  margin-top: 2rem;
+}
+
+.secao > h2 {
+  margin-bottom: 0.75rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--tinta);
+  font-size: 1.5rem;
+}

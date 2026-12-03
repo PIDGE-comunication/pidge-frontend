@@ -23,3 +23,18 @@ export function formatarPeriodo(inicio: string | null, fim: string | null): stri
     ? `${dia.format(a)}, ${hora.format(a)} às ${hora.format(b)}`
     : `${dia.format(a)}, ${hora.format(a)} até ${dia.format(b)}, ${hora.format(b)}`;
 }
+
+export function formatarHora(instante: string): string {
+  return hora.format(new Date(instante));
+}
+
+const data = new Intl.DateTimeFormat('pt-BR', {
+  timeZone: FUSO,
+  dateStyle: 'short',
+  timeStyle: 'short',
+});
+
+/** Data e hora curtas, para registros: "03/12/2026, 19:05". */
+export function formatarMomento(instante: string | null): string {
+  return instante === null ? '—' : data.format(new Date(instante));
+}

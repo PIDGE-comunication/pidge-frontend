@@ -144,6 +144,17 @@ export async function baixar(caminho: string): Promise<Blob> {
   return (await requisitar(caminho, {})).blob();
 }
 
+/** Baixa e entrega o arquivo ao navegador, como faria um link. */
+export async function salvar(caminho: string, nomeDoArquivo: string): Promise<void> {
+  const url = URL.createObjectURL(await baixar(caminho));
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = nomeDoArquivo;
+  link.click();
+  // O navegador ainda lê o blob depois do clique.
+  setTimeout(() => URL.revokeObjectURL(url), 60_000);
+}
+
 export async function api<T>(caminho: string, opcoes: Opcoes = {}): Promise<T> {
   const resposta = await requisitar(caminho, opcoes);
   const texto = await resposta.text();

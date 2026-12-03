@@ -6,11 +6,16 @@ import { useEffect, useState } from 'react';
 import { api } from './api';
 
 /**
- * Para onde a notificação pode levar hoje. A API aponta também para telas que
- * o front ainda não tem (agenda, conflitos, participantes): sem página, a
- * notificação aparece sem link, em vez de levar a um 404.
+ * Para onde a notificação pode levar (§5.10.1). Link que não casa com uma tela
+ * conhecida aparece sem link, em vez de levar a um 404.
  */
-const ROTAS_PRONTAS = [/^\/comunicados\/[0-9a-f-]{36}$/, /^\/autorizacoes\/[0-9a-f-]{36}$/];
+const ROTAS_PRONTAS = [
+  /^\/comunicados\/[0-9a-f-]{36}$/,
+  /^\/autorizacoes\/[0-9a-f-]{36}$/,
+  /^\/comunicados\/[0-9a-f-]{36}\/participantes$/,
+  /^\/agenda$/,
+  /^\/conflitos\?conflito=[0-9a-f-]{36}$/,
+];
 
 export function linkDisponivel(link: string | null): string | null {
   return link !== null && ROTAS_PRONTAS.some((rota) => rota.test(link)) ? link : null;
