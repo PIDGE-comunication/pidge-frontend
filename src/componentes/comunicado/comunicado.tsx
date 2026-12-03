@@ -2,7 +2,7 @@
 
 import estilos from './comunicado.module.css';
 import { Markdown } from '@/componentes/markdown/markdown';
-import { baixar } from '@/lib/api';
+import { salvar } from '@/lib/api';
 import { formatarPeriodo } from '@/lib/formato';
 import { tamanhoLegivel } from '@/lib/formulario-comunicado';
 import { NIVEIS, rotuloDoSegmento, STATUS } from '@/lib/rotulos';
@@ -58,14 +58,8 @@ function Dado({ rotulo, children }: { rotulo: string; children: string }) {
 function Anexos({ anexos }: { anexos: Anexo[] }) {
   const { ocupado, erro, executar } = useAcao();
 
-  async function abrir(anexo: Anexo): Promise<void> {
-    const url = URL.createObjectURL(await baixar(`/uploads/${anexo.id}/arquivo`));
-    const link = document.createElement('a');
-    link.href = url;
-    link.download = anexo.nomeArquivo;
-    link.click();
-    // O navegador ainda lê o blob depois do clique.
-    setTimeout(() => URL.revokeObjectURL(url), 60_000);
+  function abrir(anexo: Anexo): Promise<void> {
+    return salvar(`/uploads/${anexo.id}/arquivo`, anexo.nomeArquivo);
   }
 
   return (

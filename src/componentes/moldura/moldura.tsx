@@ -34,6 +34,11 @@ export function Moldura({ children }: { children: ReactNode }) {
           <Link href="/comunicados" className={estilos.navegacao}>
             Comunicados
           </Link>
+          {usuario.papel === 'ALUNO' && (
+            <Link href="/agenda" className={estilos.navegacao}>
+              Agenda
+            </Link>
+          )}
           {estado.eu.permissoes.aprovarAutorizacao && <LinkDaFila />}
           <LinkDasNotificacoes />
         </nav>

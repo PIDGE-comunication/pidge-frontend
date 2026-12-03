@@ -75,3 +75,12 @@
   text-decoration: underline;
   cursor: pointer;
 }
+
+.mais {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin: -2rem 0 2.5rem;
+  color: var(--laranja-texto);
+  text-decoration: underline;
+}

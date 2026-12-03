@@ -10,7 +10,11 @@ import { api } from './api';
  * o front ainda não tem (agenda, conflitos, participantes): sem página, a
  * notificação aparece sem link, em vez de levar a um 404.
  */
-const ROTAS_PRONTAS = [/^\/comunicados\/[0-9a-f-]{36}$/, /^\/autorizacoes\/[0-9a-f-]{36}$/];
+const ROTAS_PRONTAS = [
+  /^\/comunicados\/[0-9a-f-]{36}$/,
+  /^\/autorizacoes\/[0-9a-f-]{36}$/,
+  /^\/agenda$/,
+];
 
 export function linkDisponivel(link: string | null): string | null {
   return link !== null && ROTAS_PRONTAS.some((rota) => rota.test(link)) ? link : null;

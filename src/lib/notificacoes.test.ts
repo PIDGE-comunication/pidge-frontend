@@ -7,7 +7,8 @@ const id = '11111111-1111-4111-8111-111111111111';
 it('só leva a telas que existem', () => {
   expect(linkDisponivel(`/comunicados/${id}`)).toBe(`/comunicados/${id}`);
   expect(linkDisponivel(`/autorizacoes/${id}`)).toBe(`/autorizacoes/${id}`);
-  for (const ainda of ['/agenda', `/conflitos?conflito=${id}`, `/comunicados/${id}/participantes`]) {
+  expect(linkDisponivel('/agenda')).toBe('/agenda');
+  for (const ainda of [`/conflitos?conflito=${id}`, `/comunicados/${id}/participantes`]) {
     expect(linkDisponivel(ainda)).toBeNull();
   }
   expect(linkDisponivel(null)).toBeNull();
