@@ -1,8 +1,10 @@
 'use client';
 
+import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useEffect, useState, type FormEvent } from 'react';
 
+import estilos from '@/componentes/formulario/formulario.module.css';
 import { BotaoPrincipal, Campo, ErroGeral, PaginaDeAcesso } from '@/componentes/formulario/formulario';
 import { ErroDaApi } from '@/lib/api';
 import { useSessao } from '@/lib/sessao';
@@ -58,6 +60,9 @@ export default function Login() {
         />
         <ErroGeral mensagem={erro} />
         <BotaoPrincipal ocupado={ocupado || estado.fase === 'carregando'}>Entrar</BotaoPrincipal>
+        <Link href="/esqueci-senha" className={estilos.link}>
+          Esqueci a senha
+        </Link>
       </form>
     </PaginaDeAcesso>
   );
