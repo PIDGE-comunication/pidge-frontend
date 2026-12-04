@@ -4,13 +4,16 @@
   margin: auto;
   padding: 1.5rem;
   overflow-y: auto;
-  background: var(--superficie);
+  border: 1px solid var(--tinta);
+  border-top: 4px solid var(--tinta);
+  background: var(--papel);
+  background-image: var(--fibra);
   color: var(--tinta);
-  border-top: 3px solid var(--laranja);
+  box-shadow: 6px 6px 0 0 var(--laranja);
 }
 
 .dialogo::backdrop {
-  background: rgb(31 26 23 / 55%);
+  background: rgb(20 18 15 / 55%);
 }
 
 .dialogo form {
@@ -27,7 +30,8 @@
   width: 100%;
   min-height: 7rem;
   padding: 0.75rem;
-  border: 1px solid var(--tinta-suave);
+  border: 1px solid var(--tinta);
+  background: var(--superficie);
 }
 
 .dialogo ul {
@@ -50,12 +54,18 @@
 .botoes button {
   min-height: 44px;
   padding: 0 1rem;
+  border: 1px solid var(--tinta);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
   cursor: pointer;
 }
 
 .botoes .principal {
-  background: var(--laranja-claro);
-  font-weight: 700;
+  background: var(--tinta);
+  color: var(--papel);
+  box-shadow: 4px 4px 0 0 var(--laranja);
 }
 
 .botoes button:disabled {

@@ -5,7 +5,7 @@ import type { ReactNode } from 'react';
 import './globals.css';
 import { ProvedorDeSessao } from '@/lib/sessao';
 
-const titulo = Playfair_Display({ subsets: ['latin'], variable: '--titulo' });
+const titulo = Playfair_Display({ subsets: ['latin'], variable: '--titulo', display: 'swap' });
 
 export const metadata: Metadata = {
   title: { default: 'Pidge', template: '%s · Pidge' },

@@ -1,5 +1,6 @@
 'use client';
 
+import Image from 'next/image';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useState, type ReactNode } from 'react';
@@ -28,17 +29,20 @@ export function Moldura({ children }: { children: ReactNode }) {
     <>
       <header className={estilos.topo}>
         <Link href={paginaInicial(usuario.papel)} className={estilos.marca}>
+          <Image
+            src="/brand/pidge-mark.png"
+            alt=""
+            width={1149}
+            height={790}
+            unoptimized
+            priority
+            className={estilos.simbolo}
+          />
           Pidge
         </Link>
         <nav className={estilos.menu} aria-label="Principal">
-          <Link href="/comunicados" className={estilos.navegacao}>
-            Comunicados
-          </Link>
-          {usuario.papel === 'ALUNO' && (
-            <Link href="/agenda" className={estilos.navegacao}>
-              Agenda
-            </Link>
-          )}
+          <ItemDoMenu href="/comunicados">Comunicados</ItemDoMenu>
+          {usuario.papel === 'ALUNO' && <ItemDoMenu href="/agenda">Agenda</ItemDoMenu>}
           {usuario.papel !== 'ALUNO' && (
             <LinkComContagem
               href="/conflitos"
@@ -58,19 +62,11 @@ export function Moldura({ children }: { children: ReactNode }) {
             />
           )}
           {estado.eu.permissoes.gerenciarContas && (
-            <Link href="/usuarios" className={estilos.navegacao}>
-              Usuários
-            </Link>
+            <ItemDoMenu href="/usuarios">Usuários</ItemDoMenu>
           )}
-          {estado.eu.permissoes.gerenciarCursos && (
-            <Link href="/cursos" className={estilos.navegacao}>
-              Cursos
-            </Link>
-          )}
+          {estado.eu.permissoes.gerenciarCursos && <ItemDoMenu href="/cursos">Cursos</ItemDoMenu>}
           {estado.eu.permissoes.verAuditoria && (
-            <Link href="/auditoria" className={estilos.navegacao}>
-              Auditoria
-            </Link>
+            <ItemDoMenu href="/auditoria">Auditoria</ItemDoMenu>
           )}
           <LinkDasNotificacoes />
         </nav>
@@ -86,6 +82,21 @@ export function Moldura({ children }: { children: ReactNode }) {
       )}
       <main className={estilos.conteudo}>{children}</main>
     </>
+  );
+}
+
+/** Item do menu, sublinhado em laranja quando a página aberta é dele ou está dentro dele. */
+function ItemDoMenu({ href, children }: { href: string; children: ReactNode }) {
+  const caminho = usePathname();
+  const aberto = caminho === href || caminho.startsWith(`${href}/`);
+  return (
+    <Link
+      href={href}
+      className={`nav-link ${estilos.navegacao}`}
+      aria-current={aberto ? 'page' : undefined}
+    >
+      {children}
+    </Link>
   );
 }
 
@@ -122,7 +133,7 @@ function LinkComContagem({
   }, [caminho, contagem]);
 
   return (
-    <Link href={href} className={estilos.navegacao}>
+    <ItemDoMenu href={href}>
       {texto}
       {pendentes !== null && pendentes > 0 && (
         <span className={estilos.contagem}>
@@ -130,14 +141,14 @@ function LinkComContagem({
           <span className="sr-only"> {pendentes === 1 ? singular : plural}</span>
         </span>
       )}
-    </Link>
+    </ItemDoMenu>
   );
 }
 
 function LinkDasNotificacoes() {
   const naoLidas = useNaoLidas();
   return (
-    <Link href="/notificacoes" className={estilos.navegacao}>
+    <ItemDoMenu href="/notificacoes">
       Notificações
       {naoLidas !== null && naoLidas > 0 && (
         <span className={estilos.contagem}>
@@ -145,6 +156,6 @@ function LinkDasNotificacoes() {
           <span className="sr-only"> não {naoLidas === 1 ? 'lida' : 'lidas'}</span>
         </span>
       )}
-    </Link>
+    </ItemDoMenu>
   );
 }

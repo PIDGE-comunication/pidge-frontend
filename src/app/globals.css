@@ -1,31 +1,475 @@
 @import 'tailwindcss';
 
+/* ============================================================
+   Pidge — o visual de jornal da landing page, em todo o app.
+   Papel e tinta, detalhes em laranja. Títulos em Playfair Display,
+   corpo em Times New Roman.
+   ============================================================ */
+
+/* Os tokens viram utilitários do Tailwind (text-ink, bg-paper-2, border-accent…),
+   que a landing usa. As telas do app usam as variáveis em português, abaixo. */
+@theme inline {
+  --color-paper: #f6f3ec;
+  --color-paper-2: #efe9dc;
+  --color-paper-3: #e3dbc9;
+  --color-ink: #14120f;
+  --color-ink-2: #3b3630;
+  --color-ink-3: #6f675c;
+  --color-ink-4: #a49b8d;
+
+  --color-accent: #f58333;
+  /* O laranja da marca não tem contraste para texto pequeno no papel: texto
+     em laranja usa este tom, mais escuro. */
+  --color-accent-deep: #a84300;
+  --color-accent-wash: #fbe4d1;
+
+  --font-display: var(--titulo), Georgia, 'Times New Roman', serif;
+  --font-body: 'Times New Roman', Times, Georgia, serif;
+}
+
 :root {
-  --papel: #fbf8f4;
-  --superficie: #ffffff;
-  --tinta: #1f1a17;
-  --tinta-suave: #62574f;
-  --linha: #e2d9cf;
-  --laranja: #e8620a;
-  --laranja-claro: #f97316;
-  /* O laranja da marca não tem contraste para texto pequeno em fundo claro. */
-  --laranja-texto: #a84300;
+  color-scheme: light;
+
+  --papel: var(--color-paper);
+  --papel-escuro: var(--color-paper-2);
+  /* Campos e blocos que precisam se destacar do papel. */
+  --superficie: #fbf9f4;
+  --tinta: var(--color-ink);
+  --tinta-media: var(--color-ink-2);
+  --tinta-suave: var(--color-ink-3);
+  --linha: color-mix(in srgb, var(--color-ink) 18%, transparent);
+  --laranja: var(--color-accent);
+  --laranja-claro: var(--color-accent);
+  --laranja-texto: var(--color-accent-deep);
+  --laranja-lavado: var(--color-accent-wash);
   --erro: #a11212;
-  --corpo: 'Liberation Sans', Arial, Helvetica, sans-serif;
+  --corpo: var(--font-body);
+  --exibicao: var(--font-display);
+
+  /* Granulado de papel (SVG inline, sem requisição). */
+  --grao: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+
+  /* Fibra horizontal do papel-jornal. */
+  --fibra: repeating-linear-gradient(
+    0deg,
+    rgb(20 18 15 / 2.2%) 0px,
+    rgb(20 18 15 / 2.2%) 1px,
+    transparent 1px,
+    transparent 4px
+  );
+}
+
+* {
+  border-color: var(--linha);
+}
+
+html {
+  scroll-padding-top: 5.5rem;
 }
 
 body {
-  background: var(--papel);
+  min-height: 100dvh;
+  background-color: var(--papel);
   color: var(--tinta);
   font-family: var(--corpo);
+  font-size: 1.0625rem;
+  line-height: 1.55;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Textura do papel por cima de tudo, sem pegar clique. */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  background-image: var(--grao);
+  background-size: 220px 220px;
+  opacity: 0.5;
+  mix-blend-mode: multiply;
+}
+
+/* Vinheta nas bordas, como papel envelhecido. */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 59;
+  pointer-events: none;
+  background: radial-gradient(120% 90% at 50% 40%, transparent 55%, rgb(60 48 30 / 9%) 100%);
+}
+
+::selection {
+  background: var(--laranja);
+  color: #fff;
 }
 
 h1,
+h2,
+h3,
+legend {
+  font-family: var(--exibicao);
+  font-variant-numeric: lining-nums;
+  text-wrap: balance;
+}
+
+/* Manchete: todo h1 do app. */
+h1 {
+  font-weight: 900;
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+}
+
 h2 {
-  font-family: var(--titulo), Georgia, serif;
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+}
+
+h3 {
+  font-weight: 700;
+}
+
+input,
+select,
+textarea {
+  border-radius: 0;
+}
+
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  border-color: var(--tinta);
 }
 
 :focus-visible {
-  outline: 3px solid var(--laranja-texto);
-  outline-offset: 2px;
+  outline: 2px solid var(--laranja-texto);
+  outline-offset: 3px;
+}
+
+/* ============================================================
+   Peças de jornal: valem para a landing e para o app.
+   Ficam na camada `components` para que os utilitários do Tailwind
+   continuem tendo a última palavra.
+   ============================================================ */
+@layer components {
+  .font-display {
+    font-family: var(--exibicao);
+  }
+
+  .headline {
+    font-family: var(--exibicao);
+    font-weight: 900;
+    line-height: 0.94;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+
+  /* A Playfair usa algarismos de texto por padrão: o 3 desce da linha de base.
+     Ao lado de maiúsculas (DS1M) isso parece defeito. */
+  .font-display,
+  .headline,
+  .pauta > li::before {
+    font-variant-numeric: lining-nums;
+    font-feature-settings: 'lnum' 1;
+  }
+
+  .codigo-turma {
+    font-family: var(--exibicao);
+    font-weight: 900;
+    font-size: 1.125rem;
+    line-height: 1.2;
+    letter-spacing: 0.02em;
+    color: var(--laranja-texto);
+    font-variant-numeric: lining-nums tabular-nums;
+    font-feature-settings:
+      'lnum' 1,
+      'tnum' 1;
+    white-space: nowrap;
+  }
+
+  .kicker {
+    font-family: var(--corpo);
+    text-transform: uppercase;
+    letter-spacing: 0.22em;
+    font-size: 0.6875rem;
+    font-weight: 700;
+    color: var(--tinta-suave);
+  }
+
+  .kicker-accent {
+    color: var(--laranja-texto);
+  }
+
+  .byline {
+    font-family: var(--corpo);
+    font-style: italic;
+    color: var(--tinta-suave);
+  }
+
+  .smallcaps {
+    font-variant-caps: small-caps;
+    letter-spacing: 0.08em;
+  }
+
+  /* ---------- Fios ---------- */
+
+  .rule {
+    border: 0;
+    border-top: 1px solid var(--tinta);
+    opacity: 0.85;
+  }
+
+  .rule-thin {
+    border: 0;
+    border-top: 1px solid color-mix(in srgb, var(--tinta) 30%, transparent);
+  }
+
+  .rule-thick {
+    border: 0;
+    border-top: 4px solid var(--tinta);
+  }
+
+  .rule-double {
+    border: 0;
+    height: 5px;
+    border-top: 1px solid var(--tinta);
+    border-bottom: 3px solid var(--tinta);
+  }
+
+  /* ---------- Blocos ---------- */
+
+  .stamp {
+    display: inline-block;
+    border: 2px double var(--laranja);
+    color: var(--laranja-texto);
+    padding: 0.35rem 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.16em;
+    font-size: 0.6875rem;
+    font-weight: 700;
+    transform: rotate(-5deg);
+    background: color-mix(in srgb, var(--laranja-lavado) 55%, transparent);
+  }
+
+  .news-box {
+    border: 1px solid var(--tinta);
+    background: color-mix(in srgb, var(--papel-escuro) 70%, transparent);
+    box-shadow: 3px 3px 0 0 color-mix(in srgb, var(--tinta) 10%, transparent);
+  }
+
+  .news-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.95rem;
+  }
+
+  .news-table th {
+    text-align: left;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    font-size: 0.6875rem;
+    font-weight: 700;
+    color: var(--tinta-media);
+    border-bottom: 2px solid var(--tinta);
+    padding: 0.5rem 0.75rem;
+    white-space: nowrap;
+  }
+
+  .news-table td {
+    border-bottom: 1px solid var(--linha);
+    padding: 0.55rem 0.75rem;
+    vertical-align: top;
+  }
+
+  .news-table tbody tr:nth-child(even) {
+    background: color-mix(in srgb, var(--papel-escuro) 55%, transparent);
+  }
+
+  /* Meia-tinta para imagens impressas. */
+  .halftone {
+    position: relative;
+  }
+
+  .halftone::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-image: radial-gradient(circle at center, rgb(20 18 15 / 42%) 0.7px, transparent 0.8px);
+    background-size: 3px 3px;
+    mix-blend-mode: multiply;
+    opacity: 0.55;
+  }
+
+  /* Lista numerada em laranja, estilo pauta. */
+  .pauta {
+    counter-reset: pauta;
+  }
+
+  .pauta > li {
+    counter-increment: pauta;
+    position: relative;
+    padding-left: 2.4rem;
+    margin-bottom: 0.7rem;
+  }
+
+  .pauta > li::before {
+    content: counter(pauta, decimal-leading-zero);
+    position: absolute;
+    left: 0;
+    top: 0.1em;
+    font-family: var(--exibicao);
+    font-weight: 900;
+    font-size: 0.85rem;
+    color: var(--laranja-texto);
+    letter-spacing: 0.02em;
+  }
+
+  .marcadores > li {
+    position: relative;
+    padding-left: 1.5rem;
+    margin-bottom: 0.55rem;
+  }
+
+  .marcadores > li::before {
+    content: '§';
+    position: absolute;
+    left: 0;
+    top: 0;
+    color: var(--laranja-texto);
+    font-weight: 700;
+  }
+
+  .marcadores-x > li::before {
+    content: '×';
+    color: var(--tinta-suave);
+  }
+
+  /* ---------- Navegação ---------- */
+
+  .nav-link {
+    position: relative;
+    white-space: nowrap;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    font-size: 0.6875rem;
+    font-weight: 700;
+    color: var(--tinta-media);
+    transition: color 200ms ease;
+  }
+
+  .nav-link::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 100%;
+    bottom: -0.35rem;
+    height: 2px;
+    background: var(--laranja);
+    transition: right 260ms cubic-bezier(0.22, 0.61, 0.36, 1);
+  }
+
+  .nav-link:hover,
+  .nav-link[aria-current='page'] {
+    color: var(--tinta);
+  }
+
+  .nav-link:hover::after,
+  .nav-link[aria-current='page']::after {
+    right: 0;
+  }
+
+  /* ---------- Botões ---------- */
+
+  .btn-ink {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.55rem;
+    min-height: 44px;
+    border: 1px solid var(--tinta);
+    background: var(--tinta);
+    color: var(--papel);
+    padding: 0.7rem 1.4rem;
+    text-transform: uppercase;
+    letter-spacing: 0.16em;
+    font-size: 0.6875rem;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 4px 4px 0 0 var(--laranja);
+    transition:
+      transform 180ms ease,
+      box-shadow 180ms ease;
+  }
+
+  .btn-ink:hover:not(:disabled) {
+    transform: translate(-2px, -2px);
+    box-shadow: 6px 6px 0 0 var(--laranja);
+  }
+
+  .btn-ink:active:not(:disabled) {
+    transform: translate(1px, 1px);
+    box-shadow: 2px 2px 0 0 var(--laranja);
+  }
+
+  .btn-outline {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.55rem;
+    min-height: 44px;
+    border: 1px solid var(--tinta);
+    background: transparent;
+    color: var(--tinta);
+    padding: 0.7rem 1.4rem;
+    text-transform: uppercase;
+    letter-spacing: 0.16em;
+    font-size: 0.6875rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition:
+      background-color 180ms ease,
+      color 180ms ease;
+  }
+
+  .btn-outline:hover:not(:disabled) {
+    background: var(--tinta);
+    color: var(--papel);
+  }
+
+  .btn-round {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border: 1px solid var(--tinta);
+    background: var(--papel);
+    color: var(--tinta);
+    cursor: pointer;
+    transition:
+      background-color 180ms ease,
+      color 180ms ease;
+  }
+
+  .btn-round:hover:not(:disabled) {
+    background: var(--laranja);
+    border-color: var(--laranja);
+    color: #fff;
+  }
+
+  .btn-round:disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .btn-ink,
+    .nav-link::after {
+      transition-duration: 1ms !important;
+    }
+  }
 }

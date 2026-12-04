@@ -11,8 +11,14 @@
   align-items: center;
   min-height: 44px;
   padding: 0 1.25rem;
-  background: var(--laranja-claro);
+  border: 1px solid var(--tinta);
+  background: var(--tinta);
+  color: var(--papel);
+  font-size: 0.75rem;
   font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  box-shadow: 4px 4px 0 0 var(--laranja);
 }
 
 .filtros {
@@ -40,7 +46,7 @@
   width: 100%;
   min-height: 44px;
   padding: 0 0.75rem;
-  border: 1px solid var(--tinta-suave);
+  border: 1px solid var(--tinta);
   background: var(--superficie);
   font-weight: 400;
 }
@@ -66,8 +72,14 @@
 .filtros button,
 .acoes .principal {
   padding: 0 1.25rem;
-  background: var(--laranja-claro);
+  border: 1px solid var(--tinta);
+  background: var(--tinta);
+  color: var(--papel);
+  font-size: 0.75rem;
   font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  box-shadow: 4px 4px 0 0 var(--laranja);
 }
 
 .filtros a,
@@ -106,11 +118,16 @@
 
 .acoes button {
   padding: 0 1rem;
-  border: 1px solid var(--tinta-suave);
+  border: 1px solid var(--tinta);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
 }
 
-.acoes .principal {
-  border-color: var(--laranja-claro);
+.acoes button:not(.principal):hover:not(:disabled) {
+  background: var(--tinta);
+  color: var(--papel);
 }
 
 .acoes button:disabled {

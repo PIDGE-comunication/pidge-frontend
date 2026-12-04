@@ -1,4 +1,8 @@
 .nivel {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
   color: var(--tinta-suave);
 }
 
@@ -8,13 +12,14 @@
 }
 
 .titulo {
-  margin: 0.25rem 0 1rem;
-  font-size: clamp(2rem, 6vw, 3rem);
-  line-height: 1.12;
+  margin: 0.5rem 0 1rem;
+  font-size: clamp(2.25rem, 6vw, 3.5rem);
+  line-height: 1;
   overflow-wrap: anywhere;
 }
 
 .meta {
+  font-style: italic;
   color: var(--tinta-suave);
 }
 
@@ -24,13 +29,18 @@
   gap: 1rem 2rem;
   margin: 1.5rem 0;
   padding: 1rem 0;
-  border-block: 1px solid var(--linha);
+  border-top: 1px solid var(--tinta);
+  border-bottom: 1px solid var(--tinta);
+  box-shadow: 0 -4px 0 -3px var(--tinta);
   overflow-wrap: anywhere;
 }
 
 .ficha dt {
   color: var(--tinta-suave);
-  font-size: 0.875rem;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
 }
 
 .corpo {

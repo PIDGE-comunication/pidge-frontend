@@ -5,7 +5,7 @@ import { useEffect, useState, type FormEvent } from 'react';
 
 import { BotaoPrincipal, Campo, ErroGeral, PaginaDeAcesso } from '@/componentes/formulario/formulario';
 import { api, ErroDaApi } from '@/lib/api';
-import { useSessao } from '@/lib/sessao';
+import { paginaInicial, useSessao } from '@/lib/sessao';
 
 export default function PrimeiroAcesso() {
   const { estado, entrar, esquecer } = useSessao();
@@ -15,9 +15,14 @@ export default function PrimeiroAcesso() {
   const [campos, setCampos] = useState<Record<string, string[]>>({});
 
   const pendente = estado.fase === 'dentro' && estado.eu.usuario.precisaTrocarSenha;
+  // Sem troca pendente não há o que fazer aqui. A raiz é a landing page: quem
+  // entrou vai à própria página inicial, e quem não entrou, ao login.
+  let destino: string | null = null;
+  if (estado.fase === 'dentro' && !pendente) destino = paginaInicial(estado.eu.usuario.papel);
+  if (estado.fase === 'fora' || estado.fase === 'erro') destino = '/login';
   useEffect(() => {
-    if (estado.fase !== 'carregando' && !pendente) router.replace('/');
-  }, [estado.fase, pendente, router]);
+    if (destino !== null) router.replace(destino);
+  }, [destino, router]);
 
   if (estado.fase !== 'dentro' || !pendente) return null;
   const { usuario } = estado.eu;

@@ -1,5 +1,7 @@
 'use client';
 
+import Image from 'next/image';
+import Link from 'next/link';
 import type { InputHTMLAttributes, ReactNode } from 'react';
 
 import estilos from './formulario.module.css';
@@ -7,9 +9,23 @@ import estilos from './formulario.module.css';
 export function PaginaDeAcesso({ titulo, children }: { titulo: string; children: ReactNode }) {
   return (
     <main className={estilos.pagina}>
-      <p className={estilos.marca}>Pidge</p>
+      <div className={estilos.marca}>
+        <Image
+          src="/brand/pidge-logo.png"
+          alt="Pidge"
+          width={2712}
+          height={788}
+          unoptimized
+          priority
+          className={estilos.logotipo}
+        />
+        <div className={estilos.fio} />
+      </div>
       <h1 className={estilos.titulo}>{titulo}</h1>
       {children}
+      <Link href="/" className={estilos.voltar}>
+        ← Conheça o Pidge
+      </Link>
     </main>
   );
 }

@@ -7,8 +7,10 @@
 
 .aviso {
   padding: 1rem;
-  border-left: 3px solid var(--laranja);
-  background: var(--superficie);
+  border: 1px solid var(--tinta);
+  border-left: 4px solid var(--laranja);
+  background: color-mix(in srgb, var(--papel-escuro) 70%, transparent);
+  box-shadow: 3px 3px 0 0 color-mix(in srgb, var(--tinta) 10%, transparent);
 }
 
 .campo {
@@ -28,9 +30,13 @@
 }
 
 .grupo legend {
+  width: 100%;
   margin-bottom: 0.5rem;
-  font-family: var(--titulo), Georgia, serif;
-  font-size: 1.25rem;
+  padding-top: 0.375rem;
+  border-top: 2px solid var(--tinta);
+  font-family: var(--exibicao);
+  font-size: 1.375rem;
+  font-weight: 800;
 }
 
 .formulario input:not([type='radio'], [type='checkbox'], [type='file']),
@@ -39,7 +45,7 @@
   width: 100%;
   min-height: 48px;
   padding: 0 0.75rem;
-  border: 1px solid var(--tinta-suave);
+  border: 1px solid var(--tinta);
   background: var(--superficie);
   font-size: 1rem;
 }
@@ -119,8 +125,9 @@
 .previa {
   min-height: 16rem;
   padding: 1rem;
-  border: 1px dashed var(--linha);
-  background: var(--superficie);
+  border: 1px dashed var(--tinta);
+  background: var(--papel);
+  background-image: var(--fibra);
 }
 
 .datas {
@@ -160,8 +167,8 @@
   display: grid;
   gap: 0.75rem;
   padding: 1rem;
-  border-left: 3px solid var(--laranja-texto);
-  background: var(--superficie);
+  border-left: 4px solid #d99a20;
+  background: #fdf4e0;
 }
 
 .conflitos h2 {
@@ -194,7 +201,11 @@
   align-items: center;
   min-height: 44px;
   padding: 0 1rem;
-  border: 1px solid var(--tinta-suave);
+  border: 1px solid var(--tinta);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
   cursor: pointer;
 }
 
@@ -230,8 +241,14 @@
 .principal {
   min-height: 48px;
   padding: 0 1.5rem;
-  background: var(--laranja-claro);
+  border: 1px solid var(--tinta);
+  background: var(--tinta);
+  color: var(--papel);
+  font-size: 0.75rem;
   font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  box-shadow: 4px 4px 0 0 var(--laranja);
   cursor: pointer;
 }
 

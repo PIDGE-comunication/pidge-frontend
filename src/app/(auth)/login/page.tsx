@@ -7,7 +7,7 @@ import { useEffect, useState, type FormEvent } from 'react';
 import estilos from '@/componentes/formulario/formulario.module.css';
 import { BotaoPrincipal, Campo, ErroGeral, PaginaDeAcesso } from '@/componentes/formulario/formulario';
 import { ErroDaApi } from '@/lib/api';
-import { useSessao } from '@/lib/sessao';
+import { paginaDeEntrada, useSessao } from '@/lib/sessao';
 
 export default function Login() {
   const { estado, entrar } = useSessao();
@@ -16,9 +16,10 @@ export default function Login() {
   const [erro, setErro] = useState<string | null>(null);
   const [campos, setCampos] = useState<Record<string, string[]>>({});
 
+  const destino = estado.fase === 'dentro' ? paginaDeEntrada(estado.eu) : null;
   useEffect(() => {
-    if (estado.fase === 'dentro') router.replace('/');
-  }, [estado.fase, router]);
+    if (destino !== null) router.replace(destino);
+  }, [destino, router]);
 
   async function aoEnviar(evento: FormEvent<HTMLFormElement>): Promise<void> {
     evento.preventDefault();
