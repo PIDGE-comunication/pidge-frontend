@@ -22,11 +22,20 @@
   min-height: 44px;
   margin-bottom: -1px;
   border-bottom: 3px solid transparent;
+  color: var(--tinta-suave);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.abas a:hover {
+  color: var(--tinta);
 }
 
 .abas a[aria-current='page'] {
   border-bottom-color: var(--laranja);
-  font-weight: 700;
+  color: var(--tinta);
 }
 
 .vazio {
@@ -70,9 +79,23 @@
 .voltar {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
   min-height: 44px;
-  color: var(--laranja-texto);
-  text-decoration: underline;
+  padding: 0 1rem;
+  border: 1px solid var(--tinta);
+  background: transparent;
+  color: var(--tinta);
+  font-family: var(--corpo);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color 180ms ease,
+    color 180ms ease;
 }
 
 .pedidoAberto {
@@ -81,8 +104,10 @@
   max-width: 46rem;
   margin: 1rem 0 1.5rem;
   padding: 1rem;
-  border-left: 3px solid var(--laranja);
-  background: var(--superficie);
+  border: 1px solid var(--tinta);
+  border-left: 4px solid var(--laranja);
+  background: color-mix(in srgb, var(--papel-escuro) 70%, transparent);
+  box-shadow: 3px 3px 0 0 color-mix(in srgb, var(--tinta) 10%, transparent);
   overflow-wrap: anywhere;
 }
 
@@ -124,7 +149,7 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.75rem;
+  gap: 1rem;
   max-width: 46rem;
   margin-top: 1.5rem;
   padding-top: 1.5rem;
@@ -134,14 +159,23 @@
 .acoes button {
   min-height: 44px;
   padding: 0 1.25rem;
-  border: 1px solid var(--tinta-suave);
+  border: 1px solid var(--tinta);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
   cursor: pointer;
 }
 
+.acoes button:hover:not(:disabled) {
+  background: var(--tinta);
+  color: var(--papel);
+}
+
 .acoes .principal {
-  border-color: var(--laranja-claro);
-  background: var(--laranja-claro);
-  font-weight: 700;
+  background: var(--tinta);
+  color: var(--papel);
+  box-shadow: 4px 4px 0 0 var(--laranja);
 }
 
 .acoes button:disabled {
@@ -166,4 +200,11 @@
 .erro {
   flex-basis: 100%;
   color: var(--erro);
+}
+
+/* Ações secundárias: botão de contorno que se enche de tinta. */
+.paginacao a:hover:not(:disabled),
+.voltar:hover:not(:disabled) {
+  background: var(--tinta);
+  color: var(--papel);
 }

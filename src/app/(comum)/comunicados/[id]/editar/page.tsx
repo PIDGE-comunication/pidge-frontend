@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { useParams } from 'next/navigation';
 
+import lista from '@/componentes/lista/lista.module.css';
 import { FormularioDeComunicado } from '@/componentes/formulario-de-comunicado/formulario-de-comunicado';
 import { Espera } from '@/componentes/painel/painel';
 import { rascunhoDe } from '@/lib/formulario-comunicado';
@@ -23,7 +24,9 @@ export default function EditarComunicado() {
     return (
       <>
         <p role="alert">Você não pode editar este comunicado agora.</p>
-        <Link href={`/comunicados/${dados.id}`}>Voltar ao comunicado</Link>
+        <Link href={`/comunicados/${dados.id}`} className={lista.link}>
+          Voltar ao comunicado
+        </Link>
       </>
     );
   }

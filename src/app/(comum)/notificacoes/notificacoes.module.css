@@ -10,10 +10,25 @@
 .todas,
 .rodape button,
 .paginacao a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
   min-height: 44px;
-  color: var(--laranja-texto);
-  text-decoration: underline;
+  padding: 0 1rem;
+  border: 1px solid var(--tinta);
+  background: transparent;
+  color: var(--tinta);
+  font-family: var(--corpo);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-decoration: none;
   cursor: pointer;
+  transition:
+    background-color 180ms ease,
+    color 180ms ease;
 }
 
 .todas:disabled,
@@ -34,11 +49,20 @@
   min-height: 44px;
   margin-bottom: -1px;
   border-bottom: 3px solid transparent;
+  color: var(--tinta-suave);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.abas a:hover {
+  color: var(--tinta);
 }
 
 .abas a[aria-current='page'] {
   border-bottom-color: var(--laranja);
-  font-weight: 700;
+  color: var(--tinta);
 }
 
 .vazio,
@@ -110,4 +134,12 @@ a.titulo:hover {
 .erro {
   margin-top: 1rem;
   color: var(--erro);
+}
+
+/* Ações secundárias: botão de contorno que se enche de tinta. */
+.todas:hover:not(:disabled),
+.rodape button:hover:not(:disabled),
+.paginacao a:hover:not(:disabled) {
+  background: var(--tinta);
+  color: var(--papel);
 }

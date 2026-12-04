@@ -1,0 +1,249 @@
+/* Peças só da landing page. As de jornal (fios, kicker, botões) ficam no
+   globals.css, porque o app também as usa. */
+
+html:has(.landing) {
+  scroll-behavior: smooth;
+}
+
+/* ---------- Revelação: a seção assenta como uma folha sobre a pilha ---------- */
+
+.revelar {
+  opacity: 0;
+  transform: perspective(1400px) rotateX(-11deg) translateY(34px);
+  transform-origin: top center;
+  transition:
+    opacity 720ms cubic-bezier(0.22, 0.61, 0.36, 1),
+    transform 860ms cubic-bezier(0.22, 0.61, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.revelar[data-visivel] {
+  opacity: 1;
+  transform: perspective(1400px) rotateX(0deg) translateY(0);
+}
+
+/* Sem JavaScript o IntersectionObserver não roda: as seções nascem visíveis. */
+@media (scripting: none) {
+  .revelar {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ---------- Barra de navegação ---------- */
+
+.barra {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  border-bottom: 1px solid var(--tinta);
+  background-color: color-mix(in srgb, var(--papel) 92%, transparent);
+  backdrop-filter: blur(4px);
+  transition: box-shadow 300ms ease;
+}
+
+.barra[data-rolou] {
+  box-shadow: 0 2px 0 0 var(--laranja);
+}
+
+.sigla {
+  opacity: 0;
+  transition: opacity 300ms ease;
+}
+
+.barra[data-rolou] .sigla {
+  opacity: 1;
+}
+
+/* ---------- Seletor de curso ---------- */
+
+.curso {
+  border: 1px solid var(--tinta);
+  padding: 0.5rem 1rem;
+  font-size: 0.875rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition:
+    background-color 200ms ease,
+    border-color 200ms ease,
+    color 200ms ease;
+}
+
+.curso[aria-pressed='true'] {
+  border-color: var(--laranja);
+  background-color: var(--laranja);
+  color: var(--tinta);
+}
+
+/* ---------- Diagrama de sobreposição ---------- */
+
+.trilho {
+  position: relative;
+  height: 2.75rem;
+}
+
+.barraDoEvento {
+  position: absolute;
+  inset-block: 0;
+  display: flex;
+  align-items: center;
+  padding: 0 0.75rem;
+  border: 1px solid var(--tinta);
+  background-color: var(--color-paper-3);
+}
+
+.barraDoEvento[data-destaque] {
+  border-color: var(--laranja);
+  background-color: var(--laranja-lavado);
+}
+
+.prova {
+  left: 2%;
+  width: 54%;
+}
+
+.palestra {
+  left: 38%;
+  width: 56%;
+}
+
+.sobreposicao {
+  position: absolute;
+  inset-block: 0;
+  left: 38%;
+  width: 18%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--laranja);
+  color: var(--tinta);
+}
+
+.alertaAmbar {
+  border-left: 4px solid #d99a20;
+  background-color: #fdf4e0;
+}
+
+/* ---------- Caderno folheável ---------- */
+
+.palco {
+  position: relative;
+  perspective: 2200px;
+  perspective-origin: 15% 50%;
+  overflow: clip;
+  background: var(--papel-escuro);
+  border: 1px solid var(--tinta);
+  cursor: grab;
+}
+
+.palco:active {
+  cursor: grabbing;
+}
+
+/* Sombra da lombada, à esquerda. */
+.palco::before {
+  content: '';
+  position: absolute;
+  inset-block: 0;
+  left: 0;
+  width: 12%;
+  z-index: 40;
+  pointer-events: none;
+  background: linear-gradient(to right, rgb(20 18 15 / 22%), rgb(20 18 15 / 5%) 45%, transparent);
+}
+
+.folha {
+  position: absolute;
+  inset: 0;
+  transform-origin: left center;
+  transform-style: preserve-3d;
+  transition: transform 920ms cubic-bezier(0.42, 0.02, 0.24, 1);
+  will-change: transform;
+}
+
+.folha[data-virada] {
+  transform: rotateY(-180deg);
+}
+
+.face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  overflow: hidden;
+  background: var(--papel);
+  background-image: var(--fibra);
+}
+
+.verso {
+  transform: rotateY(180deg);
+  background: var(--papel-escuro);
+}
+
+.marcaDagua {
+  font-size: 7rem;
+  opacity: 0.05;
+}
+
+/* Sombreado que corre pela folha durante o giro. */
+.sombra {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 920ms cubic-bezier(0.42, 0.02, 0.24, 1);
+  background: linear-gradient(to right, rgb(20 18 15 / 34%), rgb(20 18 15 / 8%) 35%, transparent 70%);
+}
+
+.folha[data-virada] .frente .sombra {
+  opacity: 1;
+}
+
+.verso .sombra {
+  opacity: 0.35;
+  background: linear-gradient(to left, rgb(20 18 15 / 28%), transparent 55%);
+}
+
+/* Borda viva da folha: dá espessura ao papel. */
+.frente::after {
+  content: '';
+  position: absolute;
+  inset-block: 0;
+  right: 0;
+  width: 2px;
+  background: linear-gradient(to left, rgb(20 18 15 / 20%), transparent);
+}
+
+.marcador {
+  width: 0.5rem;
+  height: 0.5rem;
+  background-color: color-mix(in srgb, var(--tinta) 25%, transparent);
+  cursor: pointer;
+  transition:
+    width 300ms ease,
+    background-color 300ms ease;
+}
+
+.marcador[aria-current='true'] {
+  width: 1.75rem;
+  background-color: var(--laranja);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html:has(.landing) {
+    scroll-behavior: auto;
+  }
+
+  .revelar {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .folha,
+  .sombra,
+  .marcador {
+    transition-duration: 1ms !important;
+  }
+}

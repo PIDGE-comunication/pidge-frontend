@@ -4,7 +4,7 @@ import { useRouter } from 'next/navigation';
 import { useEffect, type ReactNode } from 'react';
 
 import { Aviso } from '@/componentes/aviso/aviso';
-import { paginaInicial, useSessao } from '@/lib/sessao';
+import { paginaDeEntrada, useSessao } from '@/lib/sessao';
 import type { Papel } from '@/lib/tipos';
 
 /**
@@ -19,8 +19,9 @@ export function Guarda({ papeis, children }: { papeis: Papel[]; children: ReactN
   if (estado.fase === 'fora') destino = '/login';
   if (estado.fase === 'dentro') {
     const { usuario } = estado.eu;
-    if (usuario.precisaTrocarSenha) destino = '/primeiro-acesso';
-    else if (!papeis.includes(usuario.papel)) destino = paginaInicial(usuario.papel);
+    if (usuario.precisaTrocarSenha || !papeis.includes(usuario.papel)) {
+      destino = paginaDeEntrada(estado.eu);
+    }
   }
 
   useEffect(() => {

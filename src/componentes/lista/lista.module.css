@@ -34,11 +34,20 @@
   min-height: 44px;
   margin-bottom: -1px;
   border-bottom: 3px solid transparent;
+  color: var(--tinta-suave);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.abas a:hover {
+  color: var(--tinta);
 }
 
 .abas a[aria-current='page'] {
   border-bottom-color: var(--laranja);
-  font-weight: 700;
+  color: var(--tinta);
 }
 
 .vazio {
@@ -89,9 +98,23 @@ a.titulo:hover {
 .link {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
   min-height: 44px;
-  color: var(--laranja-texto);
-  text-decoration: underline;
+  padding: 0 1rem;
+  border: 1px solid var(--tinta);
+  background: transparent;
+  color: var(--tinta);
+  font-family: var(--corpo);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color 180ms ease,
+    color 180ms ease;
 }
 
 .botaoLink {
@@ -99,8 +122,14 @@ a.titulo:hover {
   align-items: center;
   min-height: 44px;
   padding: 0 1.25rem;
-  background: var(--laranja-claro);
+  border: 1px solid var(--tinta);
+  background: var(--tinta);
+  color: var(--papel);
+  font-size: 0.75rem;
   font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  box-shadow: 4px 4px 0 0 var(--laranja);
 }
 
 /* Filtros: a mesma barra de /comunicados. */
@@ -144,17 +173,37 @@ a.titulo:hover {
 .filtros button {
   min-height: 44px;
   padding: 0 1.25rem;
-  background: var(--laranja-claro);
+  border: 1px solid var(--tinta);
+  background: var(--tinta);
+  color: var(--papel);
+  font-size: 0.75rem;
   font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  box-shadow: 4px 4px 0 0 var(--laranja);
   cursor: pointer;
 }
 
 .filtros a {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
   min-height: 44px;
-  color: var(--laranja-texto);
-  text-decoration: underline;
+  padding: 0 1rem;
+  border: 1px solid var(--tinta);
+  background: transparent;
+  color: var(--tinta);
+  font-family: var(--corpo);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color 180ms ease,
+    color 180ms ease;
 }
 
 /* Bloco de destaque: o item aberto, um resultado, uma senha a entregar. */
@@ -164,8 +213,10 @@ a.titulo:hover {
   max-width: 46rem;
   margin: 1rem 0 1.5rem;
   padding: 1rem;
-  border-left: 3px solid var(--laranja);
-  background: var(--superficie);
+  border: 1px solid var(--tinta);
+  border-left: 4px solid var(--laranja);
+  background: color-mix(in srgb, var(--papel-escuro) 70%, transparent);
+  box-shadow: 3px 3px 0 0 color-mix(in srgb, var(--tinta) 10%, transparent);
   overflow-wrap: anywhere;
 }
 
@@ -177,22 +228,32 @@ a.titulo:hover {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.75rem;
+  gap: 1rem;
 }
 
 .acoes button,
 .botao {
   min-height: 44px;
   padding: 0 1.25rem;
-  border: 1px solid var(--tinta-suave);
+  border: 1px solid var(--tinta);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
   cursor: pointer;
+}
+
+.acoes button:hover:not(:disabled),
+.botao:hover:not(:disabled) {
+  background: var(--tinta);
+  color: var(--papel);
 }
 
 .acoes .principal,
 .botao.principal {
-  border-color: var(--laranja-claro);
-  background: var(--laranja-claro);
-  font-weight: 700;
+  background: var(--tinta);
+  color: var(--papel);
+  box-shadow: 4px 4px 0 0 var(--laranja);
 }
 
 .acoes button:disabled,
@@ -230,16 +291,25 @@ a.titulo:hover {
 }
 
 .tabela th {
-  border-bottom-color: var(--tinta);
-  font-size: 0.875rem;
-  color: var(--tinta-suave);
+  border-bottom: 2px solid var(--tinta);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--tinta-media);
   white-space: nowrap;
 }
 
 .tabela tbody th {
-  border-bottom-color: var(--linha);
+  border-bottom: 1px solid var(--linha);
   color: var(--tinta);
   font-size: 1rem;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.tabela tbody tr:nth-child(even) {
+  background: color-mix(in srgb, var(--papel-escuro) 55%, transparent);
 }
 
 .tabela td[data-numero],
@@ -258,7 +328,7 @@ a.titulo:hover {
   display: grid;
   gap: 1rem;
   padding: 1rem;
-  border: 1px solid var(--linha);
+  border: 1px solid var(--tinta);
 }
 
 .formulario legend {
@@ -280,7 +350,7 @@ a.titulo:hover {
 .campo textarea {
   min-height: 44px;
   padding: 0 0.75rem;
-  border: 1px solid var(--tinta-suave);
+  border: 1px solid var(--tinta);
   background: var(--superficie);
   font-size: 1rem;
 }
@@ -318,6 +388,24 @@ a.titulo:hover {
 .secao > h2 {
   margin-bottom: 0.75rem;
   padding-bottom: 0.5rem;
+  padding-top: 0.5rem;
+  border-top: 4px solid var(--tinta);
   border-bottom: 1px solid var(--tinta);
-  font-size: 1.5rem;
+  font-size: 1.75rem;
+}
+
+/* Ações secundárias: botão de contorno que se enche de tinta. */
+.paginacao a:hover:not(:disabled),
+.link:hover:not(:disabled),
+.filtros a:hover:not(:disabled) {
+  background: var(--tinta);
+  color: var(--papel);
+}
+
+summary.link {
+  list-style: none;
+}
+
+summary.link::-webkit-details-marker {
+  display: none;
 }

@@ -1,10 +1,23 @@
 .detalhes summary {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
   min-height: 44px;
-  color: var(--laranja-texto);
-  text-decoration: underline;
+  padding: 0 1rem;
+  border: 1px solid var(--tinta);
+  background: transparent;
+  color: var(--tinta);
+  font-family: var(--corpo);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-decoration: none;
   cursor: pointer;
+  transition:
+    background-color 180ms ease,
+    color 180ms ease;
 }
 
 .comparacao {
@@ -33,4 +46,18 @@
 
 .comparacao dd {
   overflow-wrap: anywhere;
+}
+
+/* Ações secundárias: botão de contorno que se enche de tinta. */
+.detalhes summary:hover:not(:disabled) {
+  background: var(--tinta);
+  color: var(--papel);
+}
+
+.detalhes summary {
+  list-style: none;
+}
+
+.detalhes summary::-webkit-details-marker {
+  display: none;
 }

@@ -103,3 +103,8 @@ export function useSessao(): Sessao {
 export function paginaInicial(papel: Papel): string {
   return papel === 'ALUNO' ? '/inicio' : '/painel';
 }
+
+/** Para onde vai quem acabou de entrar: a troca de senha, se pendente, ou a página inicial. */
+export function paginaDeEntrada(eu: RespostaDeEu): string {
+  return eu.usuario.precisaTrocarSenha ? '/primeiro-acesso' : paginaInicial(eu.usuario.papel);
+}
