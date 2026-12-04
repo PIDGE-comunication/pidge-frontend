@@ -10,6 +10,7 @@ import { CampoDaPagina, lista } from '@/componentes/lista/lista';
 import { Espera } from '@/componentes/painel/painel';
 import { api } from '@/lib/api';
 import { formatarMomento, formatarPeriodo } from '@/lib/formato';
+import { AJUDA_DA_MATRICULA, PADRAO_DA_MATRICULA } from '@/lib/matricula';
 import { codigoDaTurma, NIVEIS, PAPEIS, SERIES, TURNOS_MAIUSCULOS } from '@/lib/rotulos';
 import { useSessao } from '@/lib/sessao';
 import type {
@@ -362,11 +363,15 @@ function Credenciais({
       </p>
       <form className={lista.formulario} onSubmit={aoEnviar}>
         {aluno && (
-          <CampoDaPagina rotulo="Matrícula" erros={campos.matricula}>
+          <CampoDaPagina rotulo="Matrícula (RM)" ajuda={AJUDA_DA_MATRICULA} erros={campos.matricula}>
             <input
               name="matricula"
               required
-              maxLength={30}
+              minLength={8}
+              maxLength={8}
+              pattern={PADRAO_DA_MATRICULA}
+              title={AJUDA_DA_MATRICULA}
+              inputMode="numeric"
               autoComplete="off"
               defaultValue={usuario.matricula ?? ''}
             />

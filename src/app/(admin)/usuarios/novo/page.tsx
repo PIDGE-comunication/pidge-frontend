@@ -6,6 +6,7 @@ import { useState, type FormEvent } from 'react';
 import { SenhaParaEntregar } from '@/componentes/credencial/credencial';
 import { CampoDaPagina, lista } from '@/componentes/lista/lista';
 import { api } from '@/lib/api';
+import { AJUDA_DA_MATRICULA, PADRAO_DA_MATRICULA } from '@/lib/matricula';
 import { PAPEIS, SERIES, TURNOS_MAIUSCULOS } from '@/lib/rotulos';
 import type { AnoLetivo, Curso, Papel, UsuarioCriado } from '@/lib/tipos';
 import { useAcao } from '@/lib/use-acao';
@@ -112,11 +113,18 @@ function Formulario({ aoCriar }: { aoCriar: (criado: UsuarioCriado) => void }) {
         <input name="nome" required maxLength={150} aria-invalid={campos.nome !== undefined} />
       </CampoDaPagina>
       {aluno && (
-        <CampoDaPagina rotulo="Matrícula" ajuda="É com ela que o aluno entra." erros={campos.matricula}>
+        <CampoDaPagina
+          rotulo="Matrícula (RM)"
+          ajuda={`${AJUDA_DA_MATRICULA} É com ela que o aluno entra.`}
+          erros={campos.matricula}
+        >
           <input
             name="matricula"
             required
-            maxLength={30}
+            minLength={8}
+            maxLength={8}
+            pattern={PADRAO_DA_MATRICULA}
+            title={AJUDA_DA_MATRICULA}
             inputMode="numeric"
             autoComplete="off"
             aria-invalid={campos.matricula !== undefined}
