@@ -47,7 +47,7 @@ export default function Importar() {
       <div className={lista.explicacao}>
         <p>
           Uma linha por pessoa, em CSV ou XLSX, com as colunas do modelo. Alunos precisam de
-          matrícula, curso (a sigla), série, turno e ano letivo; o e-mail deles é opcional. A gestão
+          matrícula (RM, com 8 dígitos, como 20240018), curso (a sigla), série, turno e ano letivo; o e-mail deles é opcional. A gestão
           precisa de e-mail.
         </p>
         <p>
