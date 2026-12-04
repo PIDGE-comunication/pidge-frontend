@@ -58,15 +58,41 @@
 .anexos button {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
   min-height: 44px;
-  color: var(--laranja-texto);
-  text-align: left;
-  text-decoration: underline;
-  overflow-wrap: anywhere;
+  padding: 0 1rem;
+  border: 1px solid var(--tinta);
+  background: transparent;
+  color: var(--tinta);
+  font-family: var(--corpo);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-decoration: none;
   cursor: pointer;
+  transition:
+    background-color 180ms ease,
+    color 180ms ease;
+  overflow-wrap: anywhere;
 }
 
 .erro {
   margin-top: 1rem;
   color: var(--erro);
+}
+
+/* Ações secundárias: botão de contorno que se enche de tinta. */
+.anexos button:hover:not(:disabled) {
+  background: var(--tinta);
+  color: var(--papel);
+}
+
+.anexos button {
+  justify-content: flex-start;
+  text-align: left;
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: 0.9375rem;
 }

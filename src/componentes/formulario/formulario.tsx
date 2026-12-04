@@ -23,7 +23,7 @@ export function PaginaDeAcesso({ titulo, children }: { titulo: string; children:
       </div>
       <h1 className={estilos.titulo}>{titulo}</h1>
       {children}
-      <Link href="/" className={estilos.voltar}>
+      <Link href="/" className={`${estilos.link} ${estilos.voltar}`}>
         ← Conheça o Pidge
       </Link>
     </main>
