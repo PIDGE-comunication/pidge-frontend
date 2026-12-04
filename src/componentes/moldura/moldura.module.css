@@ -112,8 +112,14 @@
   padding: clamp(1.5rem, 5vw, 3rem) clamp(1rem, 4vw, 3rem);
 }
 
-/* O topo da página abre a edição: fio grosso em cima, como as editorias da landing. */
-.conteudo > :first-child {
+/* O topo da página abre a edição: fio grosso em cima, como as editorias da landing.
+   Se a página começa por um botão de voltar, o fio fica para o título. */
+.conteudo > :first-child:not(a, button),
+.conteudo > a:first-child + * {
   padding-top: 0.75rem;
   border-top: 4px solid var(--tinta);
+}
+
+.conteudo > a:first-child {
+  margin-bottom: 1.5rem;
 }
