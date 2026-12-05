@@ -289,11 +289,17 @@ README do `pidge-backend`).
 
 ### Produção
 
-Não sobe sozinho: o `docker-compose.producao.yml` do `pidge-backend` constrói
-este `Dockerfile` (clone os dois repositórios lado a lado) e põe o Next atrás do
-mesmo Caddy da API, no mesmo domínio. O passo a passo é o
-`docs/implantacao.md` de lá. O build usa `output: 'standalone'`; em produção não
-há rewrite de `/api`, quem separa é o Caddy.
+Dois caminhos, ambos descritos no `pidge-backend`:
+
+- **VPS** (`docs/implantacao.md` de lá): o `docker-compose.producao.yml`
+  constrói este `Dockerfile` (clone os dois repositórios lado a lado) e põe o
+  Next atrás do mesmo Caddy da API, no mesmo domínio. O build usa
+  `output: 'standalone'`; sem `API_URL` não há rewrite de `/api`, quem separa é
+  o Caddy.
+- **Vercel**, com a API no Render (`docs/implantacao-render.md` de lá): o
+  projeto da Vercel define `API_URL` com o endereço do Render, e o
+  `next.config.ts` repassa `/api` para lá. A variável é lida no build: mudou,
+  refaça o deploy.
 
 ### Contrato
 
