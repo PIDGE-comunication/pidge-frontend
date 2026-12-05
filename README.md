@@ -5,7 +5,7 @@
 
 | | |
 |---|---|
-| 🌐 **Aplicação online** | ⚠️ PREENCHER — `https://SEU-DOMINIO` |
+| 🌐 **Aplicação online** | **https://pidge-ecru.vercel.app** |
 | 🖥️ **Repositório do frontend** | https://github.com/PIDGE-comunication/pidge-frontend |
 | 💻 **Repositório da API** | https://github.com/PIDGE-comunication/pidge-backend |
 | 📰 **Página de apresentação** | https://pidge-comunication.github.io/landing-page/ |
@@ -197,24 +197,36 @@ a serviços de IA.
 
 | | |
 |---|---|
-| **Link** | ⚠️ PREENCHER — `https://SEU-DOMINIO` |
+| **Link** | **https://pidge-ecru.vercel.app** |
 
 **Contas para avaliação:** as credenciais de cada papel (Super Admin, Admin,
 Grêmio e Aluno) foram **enviadas junto com a entrega da atividade** e não ficam
 neste README. O repositório é público, e uma senha publicada aqui daria acesso
 ao sistema a qualquer pessoa.
 
+> ⏳ **Primeiro acesso pode demorar cerca de 1 minuto.** A API e o banco estão
+> em planos gratuitos, que hibernam quando ficam sem uso. Depois que acordam,
+> as respostas são imediatas.
+
 Para rodar localmente, use as contas do seed da API (seção "Contas do seed" no
 README do `pidge-backend`).
 
 ### 7.2 Plataforma de hospedagem (deploy)
 
-**Servidor virtual privado (VPS) Linux** — provedor: ⚠️ PREENCHER. Frontend,
-API e banco rodam em contêineres **Docker**, orquestrados por **Docker
-Compose**. O `docker-compose.producao.yml` do `pidge-backend` constrói o
-`Dockerfile` deste repositório. O passo a passo está no
-[`docs/implantacao.md`](https://github.com/PIDGE-comunication/pidge-backend/blob/main/docs/implantacao.md)
-da API.
+| Parte | Serviço | Plano |
+|---|---|---|
+| Frontend (interface web) | **Vercel** | Hobby (gratuito) |
+| API (backend) | **Render**, Web Service com Docker | Free |
+| Banco de dados | **Neon**, PostgreSQL gerenciado (AWS `us-east-1`) | Free |
+
+O deploy é contínuo: cada merge na branch `main` do GitHub publica sozinho, na
+Vercel (frontend) e no Render (API). No plano gratuito o Render não roda
+comando antes do deploy, então as migrações do banco são aplicadas à parte,
+antes do merge que as traz.
+
+O passo a passo está no [`docs/implantacao-render.md`](https://github.com/PIDGE-comunication/pidge-backend/blob/main/docs/implantacao-render.md)
+da API, seção "Plano gratuito". Na Vercel, a variável `API_URL` aponta para o endereço da API no
+Render, e o `next.config.ts` repassa `/api` para lá.
 
 ### 7.3 Tecnologias e linguagens da implementação
 
@@ -222,38 +234,45 @@ da API.
 - **CSS** (CSS Modules + Tailwind CSS) — estilo
 - **TypeScript (NestJS)** — API
 - **SQL / PostgreSQL** — banco de dados
-- **Dockerfile / YAML** — imagens e orquestração
+- **Dockerfile / YAML** — imagens e configuração de implantação
 
 ### 7.4 Ambiente de execução e infraestrutura
 
 ```mermaid
 flowchart LR
-    U[Navegador] -->|HTTPS 443| C[Caddy 2<br/>HTTPS automático]
-    C -->|demais rotas| W[Frontend Next.js<br/>Node.js 24]
-    C -->|/api/*| A[API NestJS<br/>Node.js 24]
-    A --> P[(PostgreSQL 16)]
-    A --> F[(Anexos em disco)]
+    U[Navegador] -->|HTTPS| V[Vercel<br/>Frontend Next.js]
+    V -->|/api/* repassado| R[Render<br/>API NestJS em Docker<br/>Node.js 24]
+    R -->|SSL| N[(Neon<br/>PostgreSQL)]
+    R --> F[(Anexos em disco)]
 ```
 
-- O frontend roda em **Node.js 24** (imagem `node:24-bookworm-slim`), no modo
-  *standalone* do Next.js, que leva para a imagem só o necessário.
-- O **Caddy** é o único ponto de entrada. Ele emite o certificado HTTPS e, no
-  mesmo domínio, manda `/api` para a API e o resto para o frontend. Assim o
-  navegador nunca faz chamadas entre domínios, e o cookie de sessão fica
-  restrito ao próprio site.
-- Banco, API e frontend ficam na rede interna do Docker. Só o Caddy expõe as
-  portas 80 e 443.
+- **Frontend:** Next.js na infraestrutura da Vercel. As chamadas a `/api` são
+  repassadas pela própria Vercel para a API no Render, então o navegador só
+  fala com um endereço e o cookie de sessão (HttpOnly, Secure, SameSite) fica
+  restrito ao site.
+- **API:** contêiner **Docker** (`node:24-bookworm-slim`, Node.js 24) no
+  Render, numa instância só, com verificação de saúde em `/api/v1/saude`. A
+  mesma API roda a rotina de manutenção de hora em hora (fim da exibição dos
+  comunicados, limpeza e retenção).
+- **Banco:** PostgreSQL no Neon, com conexão cifrada (SSL). A estrutura é
+  versionada pelas migrações do Prisma.
+- **Anexos:** gravados no disco do contêiner da API. No plano gratuito do
+  Render esse disco **não é persistente**: um novo deploy ou reinício apaga os
+  arquivos (o registro no banco fica). Para uso contínuo, o Render pago com
+  disco persistente resolve, sem mudar código.
+- **Alternativa:** o projeto também sobe inteiro numa VPS com Docker Compose e
+  Caddy (HTTPS automático), com backup diário de banco e anexos.
 
 ### 7.5 Serviços externos e integrações
 
 - **API do PIDGE** ([`pidge-backend`](https://github.com/PIDGE-comunication/pidge-backend)):
   o frontend depende dela para tudo.
-- **Domínio e DNS** apontando para a VPS: ⚠️ PREENCHER (domínio usado).
-- **Let's Encrypt:** certificado HTTPS gratuito, emitido e renovado
-  automaticamente pelo Caddy.
+- **Vercel, Render e Neon:** hospedagem do frontend, da API e do banco, nos
+  planos gratuitos.
+- **GitHub:** código-fonte, deploy automático a cada merge na `main` e página
+  de apresentação (GitHub Pages).
 - **Google Fonts:** a fonte Playfair Display é baixada no *build* e servida
   pela própria aplicação, sem depender do Google em tempo de execução.
-- **GitHub:** código-fonte e página de apresentação (GitHub Pages).
 
 A aplicação **não depende de serviços pagos nem de APIs de terceiros**: sem
 provedor de e-mail, sem SMS e sem serviço de IA.
